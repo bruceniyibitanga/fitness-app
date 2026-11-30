@@ -18,14 +18,16 @@ export const metadata: Metadata = {
  * rows alternate wide-narrow, narrow-wide, so the long, flat skills get the wide cells.
  */
 const CELL: Record<string, string> = {
+  // The first pull-up leads, full width: it's where most people start.
+  "pull-up": "md:col-span-12",
   "muscle-up": "md:col-span-5",
   "front-lever": "md:col-span-7",
   planche: "md:col-span-7",
   handstand: "md:col-span-5",
 };
-const ORDER = ["front-lever", "muscle-up", "handstand", "planche"];
+const ORDER = ["pull-up", "front-lever", "muscle-up", "handstand", "planche"];
 
-/** The guide hub: a ruled header, then the four guides as photo cards on the grid. */
+/** The guide hub: a ruled header, then the guides as photo cards on the grid. */
 export default function GuidesPage() {
   const ordered = ORDER.map((slug) => guides.find((g) => g.slug === slug)).filter((g) => g !== undefined);
   return (

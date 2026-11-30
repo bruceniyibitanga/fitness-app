@@ -9,7 +9,7 @@ import type { PhotoKey } from "./photos";
  * hold the stage cleanly before moving on.
  */
 
-export const GUIDE_SLUGS = ["muscle-up", "front-lever", "planche", "handstand"] as const;
+export const GUIDE_SLUGS = ["pull-up", "muscle-up", "front-lever", "planche", "handstand"] as const;
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
 export type Stage = {
@@ -62,6 +62,99 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
+  {
+    // The stages and pass tests are the app's first pull-up path, gate for gate
+    // (mobile/core/.../skills/FoundationPaths.kt). Change them there first.
+    slug: "pull-up",
+    skill: "First pull-up",
+    title: "How to Do Your First Pull-Up: Progression and Free Plan",
+    description:
+      "Can't do a pull-up yet? Start here. Five stages from dead hang to your first rep, each with a pass test, plus common sticking points and a free printable plan.",
+    h1: "How to do your first pull-up",
+    answer:
+      "A first pull-up is built in five stages. Hang from the bar for 30 seconds, do 10 scapular pull-ups, hold your chin over the bar for 15 seconds, lower slowly from the top five times, then pull up from a dead hang. Train three days a week with a rest day between, and move on only when you pass each test.",
+    eyebrow: "Guide · Pull · Start here",
+    headings: {
+      stages: "From hanging to your first rep.",
+      plan: "The first pull-up plan, ready to print.",
+      mistakes: "Why it stalls.",
+      week: "Three short sessions.",
+    },
+    photo: "adapts",
+    photoPosition: "50% 30%",
+    before: ["A bar you can hang from", "Shoulders that hang without pain", "A step to reach the bar"],
+    stages: [
+      { name: "Dead hang", pass: "30 s, arms straight", cue: "Grip just wider than your shoulders. Keep your shoulders active so they don't creep up to your ears." },
+      { name: "Scapular pull-ups", pass: "10 reps, elbows straight", cue: "From a hang, pull your shoulder blades down and back. Your body rises a few centimetres and your arms stay straight." },
+      { name: "Chin-over-bar hold", pass: "15 s with your chin over the bar", cue: "Step or jump up, then hold with your elbows tight to your sides. This is where most first attempts stall." },
+      { name: "Slow negative pull-ups", pass: "5 reps, 3 to 5 s down each", cue: "Start with your chin over the bar and lower all the way to straight arms. Step back up, don't pull." },
+      { name: "First pull-up", pass: "1 strict rep from a dead hang", cue: "Start from straight arms with your shoulders pulled down. Pull your chest towards the bar. No kicking or swinging." },
+    ],
+    mistakes: [
+      { title: "Kicking and swinging", fix: "A kicked rep trains the kick. Start every attempt from a still, straight-arm hang, and count only the reps that stay strict." },
+      { title: "Skipping the hang work", fix: "If your shoulders ride up to your ears, the pull starts from a weak position. Scapular pull-ups teach the first few centimetres." },
+      { title: "Dropping through negatives", fix: "The lowering is the training. Take 3 to 5 seconds and go all the way to straight arms, even when the last part is hard." },
+      { title: "Trying every day", fix: "Pulling muscles need about a day and a half between hard sessions. Three sessions a week with rest between beats daily attempts." },
+    ],
+    week: [
+      {
+        label: "Day 1",
+        focus: "Lowering",
+        items: [
+          { name: "Your current stage", dose: "3 sets" },
+          { name: "Slow negative pull-ups", dose: "3 × 3 to 5" },
+          { name: "Australian rows", dose: "3 × 6 to 12" },
+        ],
+      },
+      {
+        label: "Day 2",
+        focus: "Holding",
+        items: [
+          { name: "Your current stage", dose: "3 sets" },
+          { name: "Scapular pull-ups", dose: "3 × 5 to 10" },
+          { name: "Hollow body hold", dose: "3 × 15 to 40 s" },
+        ],
+      },
+      {
+        label: "Day 3",
+        focus: "Pulling",
+        items: [
+          { name: "Your current stage", dose: "3 sets" },
+          { name: "Band-assisted pull-ups", dose: "3 × 5 to 8" },
+          { name: "Dead hang", dose: "2 × 10 to 30 s" },
+        ],
+      },
+    ],
+    weekNote:
+      "Start each session with the stage you're on, while you're fresh. No band? Do another round of negatives. No low bar for rows? Rings or a sturdy rail at a park work the same way.",
+    faq: [
+      {
+        q: "How long does it take to get your first pull-up?",
+        a: "There's no single answer. It depends on your strength now, your bodyweight and how often you train. The Levitx path is planned around eight weeks from a solid hang, and plenty of people need longer. Passing each stage's test matters more than the calendar.",
+      },
+      {
+        q: "How many pull-ups should I be able to do?",
+        a: "There's no official standard. As a working guide, one strict rep is the first milestone, three to five makes a real set, and ten strict reps is what skills like the muscle-up ask for.",
+      },
+      {
+        q: "Are negatives or band-assisted pull-ups better?",
+        a: "Both work and they sit at the same stage. Negatives need no kit and build strength through the whole range. A band lets you practise the full movement. A band-assisted rep doesn't count as your first pull-up, so finish on strict attempts.",
+      },
+      {
+        q: "Do Australian rows help with pull-ups?",
+        a: "Yes. Rows train the same back and arm muscles at an easier angle, so they add pulling work without wearing out your grip. They're in the sample week for that reason. They don't replace hanging work on the bar.",
+      },
+      {
+        q: "Should I learn a chin-up or a pull-up first?",
+        a: "Either counts as a first rep. A chin-up, with palms facing you, gives your biceps a bigger share of the work, and many people find it a little easier. Once you have one, train both.",
+      },
+    ],
+    plan: {
+      title: "The first pull-up plan",
+      file: "/plans/levitx-pull-up-plan.pdf",
+      pitch: "All five stages as a checklist, a three-day week and a four-week log, on two A4 pages.",
+    },
+  },
   {
     slug: "muscle-up",
     skill: "Muscle-up",
@@ -423,8 +516,8 @@ export const guides: Guide[] = [
 export const guideHub = {
   title: "Calisthenics Skill Guides: Free Progressions and Plans",
   description:
-    "Step-by-step guides to the muscle-up, front lever, planche and handstand, with pass tests for every stage and a free printable plan for each skill.",
-  h1: ["Four skills,", "one step at a time."],
+    "Step-by-step guides to your first pull-up, the muscle-up, front lever, planche and handstand, with a pass test for every stage and a free printable plan.",
+  h1: ["Five skills,", "one step at a time."],
   lede: "Each guide breaks a skill into stages with a clear test for each one, so you always know what to train next. Every guide comes with a free printable plan.",
 };
 

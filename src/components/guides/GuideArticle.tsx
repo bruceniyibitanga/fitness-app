@@ -11,7 +11,7 @@ const num = (n: number) => String(n).padStart(2, "0");
 
 /**
  * One guide, on the same ruled grid as the home page: a 1320px rail with hairlines down
- * both sides and a rule across under every section. All four guides share this layout,
+ * both sides and a rule across under every section. All the guides share this layout,
  * so they read as one set; each keeps its own photo, section titles and safety note.
  */
 export function GuideArticle({ guide }: { guide: Guide }) {
@@ -201,7 +201,7 @@ function Questions({ guide, n }: { guide: Guide; n: string }) {
   );
 }
 
-/** The other three guides as photo cards, so every page leads somewhere useful. */
+/** The other guides as photo cards, so every page leads somewhere useful. */
 function MoreGuides({ current, n }: { current: Guide["slug"]; n: string }) {
   const others = guides.filter((g) => g.slug !== current);
   return (
@@ -210,10 +210,10 @@ function MoreGuides({ current, n }: { current: Guide["slug"]; n: string }) {
         <div className="cell pb-10 md:pb-10">
           <NumberedTitle id="more-guides" n={n} label="More guides" title="Pick your next skill." />
         </div>
-        <ul className="grid gap-px border-t border-line bg-line sm:grid-cols-3">
+        <ul className="grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {others.map((g) => (
             <li key={g.slug}>
-              <GuideCard guide={g} heading="h3" sizes="(min-width: 640px) 33vw, 100vw" className="h-[380px] md:h-[440px]" />
+              <GuideCard guide={g} heading="h3" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="h-[340px] md:h-[400px]" />
             </li>
           ))}
         </ul>
