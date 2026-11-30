@@ -36,7 +36,7 @@ export async function requestGuidePlan(_prev: PlanState, formData: FormData): Pr
 
   return {
     status: "success",
-    message: "Your plan is ready. We'll also email you when your beta invite is ready.",
+    message: "Your plan is ready. We'll also email you when early access opens.",
     file: getGuide(slug)?.plan.file,
   };
 }
