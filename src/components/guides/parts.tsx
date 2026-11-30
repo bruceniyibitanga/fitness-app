@@ -37,8 +37,9 @@ export function Breadcrumbs({ skill }: { skill?: string }) {
 
 /** "How to do a" on one line, the skill in accent on the next, like the home page hero. */
 export function GuideTitle({ guide, className = "" }: { guide: Guide; className?: string }) {
-  const lead = "How to do a ";
-  const rest = guide.h1.startsWith(lead) ? guide.h1.slice(lead.length) : null;
+  // "How to do a planche" and "How to do your first pull-up" both split after "How to do".
+  const lead = ["How to do a ", "How to do "].find((start) => guide.h1.startsWith(start)) ?? "";
+  const rest = lead ? guide.h1.slice(lead.length) : null;
   return (
     <h1 className={`figure ${className}`}>
       {rest ? (
