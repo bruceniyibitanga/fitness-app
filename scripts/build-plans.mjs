@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Prints each guide's plan sheet (/guides/<slug>/plan) to a PDF in public/plans/, using
- * headless Chrome. Run it against a running copy of the site whenever guide content changes:
+ * Prints each guide's plan sheet (/guides/<slug>/plan) and the beginner plan sheet to PDFs
+ * in public/plans/, using headless Chrome. Run it against a running copy of the site whenever guide content changes:
  *
  *   npm run dev                       # in one terminal
  *   npm run plans                     # in another (defaults to http://localhost:3000)
@@ -44,27 +44,27 @@ if (!chrome) {
   process.exit(1);
 }
 
+/** Every sheet to print: the page it lives at and the file it becomes. */
+const sheets = [
+  ...slugs.map((slug) => ({ name: slug, path: `/guides/${slug}/plan`, file: `levitx-${slug}-plan.pdf` })),
+  // The free beginner plan. Its file name is also in src/content/plan.ts.
+  { name: "beginner", path: "/calisthenics-workout-plan/print", file: "levitx-beginner-calisthenics-plan.pdf" },
+];
+
 let failed = false;
-for (const slug of slugs) {
-  const out = join(root, "public/plans", `levitx-${slug}-plan.pdf`);
+for (const sheet of sheets) {
+  const out = join(root, "public/plans", sheet.file);
   const result = spawnSync(
     chrome,
-    [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-pdf-header-footer",
-      "--virtual-time-budget=8000",
-      `--print-to-pdf=${out}`,
-      `${base}/guides/${slug}/plan`,
-    ],
+    ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--print-to-pdf=${out}`, `${base}${sheet.path}`],
     { encoding: "utf8" },
   );
   const size = existsSync(out) ? statSync(out).size : 0;
   if (result.status !== 0 || size < 10_000) {
     failed = true;
-    console.error(`✗ ${slug}: Chrome exited ${result.status}, file ${size} bytes`);
+    console.error(`✗ ${sheet.name}: Chrome exited ${result.status}, file ${size} bytes`);
   } else {
-    console.log(`✓ ${slug} → public/plans/levitx-${slug}-plan.pdf (${Math.round(size / 1024)} KB)`);
+    console.log(`✓ ${sheet.name} → public/plans/${sheet.file} (${Math.round(size / 1024)} KB)`);
   }
 }
 process.exit(failed ? 1 : 0);
