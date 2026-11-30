@@ -22,7 +22,7 @@ describe("signUp", () => {
   it("saves a valid email with its context", async () => {
     const repository = repo();
     const result = await signUp(form({ email: " Ana@Example.com " }), { guide: "handstand" }, { ip: "1.1.1.1", limiter: open(), repository });
-    expect(result).toEqual({ ok: true });
+    expect(result).toEqual({ ok: true, saved: true });
     expect(repository.add).toHaveBeenCalledWith("ana@example.com", { guide: "handstand" });
   });
 
@@ -36,7 +36,7 @@ describe("signUp", () => {
   it("pretends to succeed for bots but saves nothing", async () => {
     const repository = repo();
     const result = await signUp(form({ email: "a@example.com", company: "Spam Inc" }), {}, { ip: "1.1.1.1", limiter: open(), repository });
-    expect(result).toEqual({ ok: true });
+    expect(result).toEqual({ ok: true, saved: false });
     expect(repository.add).not.toHaveBeenCalled();
   });
 

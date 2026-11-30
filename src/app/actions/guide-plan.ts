@@ -2,7 +2,9 @@
 
 import { headers } from "next/headers";
 import { getGuide, isGuideSlug } from "@/content/guides";
+import { recordEvent } from "@/lib/analytics";
 import { clientIp, signUp } from "@/lib/waitlist/signup";
+import { sourcePage } from "@/lib/waitlist/source";
 
 export type PlanState = {
   status: "idle" | "success" | "error";
@@ -22,10 +24,14 @@ export async function requestGuidePlan(_prev: PlanState, formData: FormData): Pr
     return { status: "error", message: "Something went wrong. Refresh the page and try again." };
   }
 
-  const ip = clientIp((await headers()).get("x-forwarded-for"));
-  const result = await signUp(formData, { guide: slug }, { ip });
+  const requestHeaders = await headers();
+  const page = sourcePage(requestHeaders.get("referer"), requestHeaders.get("host"));
+  const result = await signUp(formData, { guide: slug, page }, { ip: clientIp(requestHeaders.get("x-forwarded-for")) });
   if (!result.ok) {
     return { status: "error", message: result.message };
+  }
+  if (result.saved) {
+    await recordEvent("plan_request", { page, guide: slug }, requestHeaders);
   }
 
   return {

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { cookies } from "next/headers";
@@ -78,6 +79,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SmoothScroll />
         {children}
+        {/* Cookieless page counts. See the privacy page for what is and isn't recorded. */}
+        <Analytics />
       </body>
     </html>
   );

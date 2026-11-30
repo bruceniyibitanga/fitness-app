@@ -3,7 +3,8 @@ import { parseWaitlistForm } from "./schema";
 import { MemoryRateLimiter, type RateLimiter } from "./rate-limit";
 import { getWaitlistRepository, type SignupContext, type WaitlistRepository } from "./repository";
 
-export type SignupResult = { ok: true } | { ok: false; message: string };
+/** `saved` is false when a bot was turned away quietly, so callers don't count it. */
+export type SignupResult = { ok: true; saved: boolean } | { ok: false; message: string };
 
 type Deps = {
   ip: string;
@@ -36,12 +37,12 @@ export async function signUp(formData: FormData, context: SignupContext, deps: D
 
   // A bot filled the hidden field. Pretend it worked so it doesn't try again.
   if (parsed.data.company) {
-    return { ok: true };
+    return { ok: true, saved: false };
   }
 
   try {
     await (deps.repository ?? getWaitlistRepository()).add(parsed.data.email, context);
-    return { ok: true };
+    return { ok: true, saved: true };
   } catch (error) {
     console.error("[waitlist] save failed:", error instanceof Error ? error.message : "unknown error");
     return { ok: false, message: "Something went wrong on our side. Please try again later." };
