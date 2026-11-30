@@ -27,7 +27,7 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Android · Wear OS",
+  eyebrow: "In beta testing · Android · Wear OS",
   /** Two short lines. The first word carries the search term; the rest carries the promise. */
   title: ["Calisthenics,", "coached."],
   body: "Levi, your coach, plans every session around how you're really doing.",
@@ -218,7 +218,7 @@ export const faq = {
     },
     {
       q: "When can I get Levitx?",
-      a: "Levitx is in early testing on Android. Leave your email and you'll get one message when early access opens.",
+      a: "Levitx is in beta testing on Android and Wear OS right now. Leave your email and you'll get one message when early access opens.",
     },
   ],
 };
@@ -233,7 +233,7 @@ export const waitlistCopy = {
   label: "Early access",
   placeholder: "you@example.com",
   button: "Get early access",
-  hint: "One email when early access opens. Nothing else.",
+  hint: "In beta testing now. One email when early access opens. Nothing else.",
 };
 
 export const footer = {

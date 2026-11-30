@@ -12,6 +12,8 @@ export function Header() {
             <LogoMark />
           </span>
           <span className="mono text-[13px] font-medium tracking-[0.24em]">{site.name}</span>
+          {/* The app is in closed beta testing. The tag says so; people still sign up for early access. */}
+          <span className="mono border border-accent px-1.5 py-0.5 text-[9px] text-accent">Beta</span>
         </Link>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
           {nav.map((item) => (
