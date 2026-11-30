@@ -68,7 +68,7 @@ const website: Section[] = [
   {
     title: "What we collect",
     body: [
-      "If you join the early access list, or download a free plan from one of our guides, we keep your email address, the page of this site you were on, and, for a plan, which guide it was for. If you answer the question about which skill you want first, we keep that answer with your email.",
+      "If you join the beta list, or download a free plan from one of our guides, we keep your email address, the page of this site you were on, and, for a plan, which guide it was for. If you answer the question about which skill you want first, we keep that answer with your email.",
       "We count visits with Vercel Web Analytics, which uses no cookies and doesn't follow you across sites or between days. It records the page, the site that sent you here, your country, and your browser and device type. We also count how many people join the list or ask for a plan, and from which page. None of these counts are tied to your email or can identify you. This site has no ad trackers and no third-party cookies.",
       "If you switch between light and dark, one small cookie remembers that choice. It holds only the word light or dark, and nothing about you.",
     ],
@@ -76,7 +76,7 @@ const website: Section[] = [
   {
     title: "What we use it for",
     body: [
-      "To email you when early access opens and to send occasional updates about Levitx. We don't sell or share your email.",
+      "To email you when your beta invite is ready and to send occasional updates about Levitx. We don't sell or share your email.",
     ],
   },
   {

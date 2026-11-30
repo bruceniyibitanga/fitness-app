@@ -12,6 +12,8 @@ export function Header() {
             <LogoMark />
           </span>
           <span className="mono text-[13px] font-medium tracking-[0.24em]">{site.name}</span>
+          {/* The app is in beta testing; say so wherever the name appears first. */}
+          <span className="mono border border-accent px-1.5 py-0.5 text-[9px] text-accent">Beta</span>
         </Link>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
           {nav.map((item) => (
@@ -21,7 +23,7 @@ export function Header() {
           ))}
           <ThemeToggle />
           <Link href="/#join" className="button-accent inline-flex min-h-11 items-center px-5 text-sm">
-            Get early access
+            Join the beta
           </Link>
         </div>
       </nav>

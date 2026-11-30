@@ -13,7 +13,7 @@ type Props = {
 
 /**
  * The free plan sign-up. Email in, download out. The consent line says plainly that the
- * email also joins the early access list, because that's what happens.
+ * email also joins the beta list, because that's what happens.
  */
 export function PlanOffer({ guide, className = "" }: Props) {
   const [state, action, pending] = useActionState(requestGuidePlan, initialState);
@@ -77,7 +77,7 @@ export function PlanOffer({ guide, className = "" }: Props) {
         </button>
       </div>
       <p id={hintId} aria-live="polite" className={`mt-2.5 text-[13px] leading-snug ${isError ? "text-accent" : "text-muted"}`}>
-        {isError ? state.message : "Free. You'll also join the Levitx early access list, and can leave it any time."}
+        {isError ? state.message : "Free. You'll also join the Levitx beta list, and can leave it any time."}
       </p>
     </form>
   );

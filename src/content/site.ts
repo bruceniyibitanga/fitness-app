@@ -27,11 +27,11 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Android · Wear OS",
+  eyebrow: "In beta · Android · Wear OS",
   /** Two short lines. The first word carries the search term; the rest carries the promise. */
   title: ["Calisthenics,", "coached."],
   body: "Levi, your coach, plans every session around how you're really doing.",
-  cta: "Get early access",
+  cta: "Join the beta",
   photo: "hero" as PhotoKey,
 };
 
@@ -218,7 +218,7 @@ export const faq = {
     },
     {
       q: "When can I get Levitx?",
-      a: "Levitx is in early testing on Android. Leave your email and you'll get one message when early access opens.",
+      a: "Levitx is in beta testing on Android and Wear OS. Leave your email and you'll get one message when your beta invite is ready.",
     },
   ],
 };
@@ -230,10 +230,10 @@ export const cta = {
 };
 
 export const waitlistCopy = {
-  label: "Early access",
+  label: "Beta testing",
   placeholder: "you@example.com",
-  button: "Get early access",
-  hint: "One email when early access opens. Nothing else.",
+  button: "Join the beta",
+  hint: "One email when your beta invite is ready. Nothing else.",
 };
 
 export const footer = {
@@ -254,7 +254,7 @@ export const footer = {
     {
       title: "Levitx",
       links: [
-        { href: "/#join", label: "Early access" },
+        { href: "/#join", label: "Join the beta" },
         { href: "/privacy", label: "Privacy" },
         { href: "mailto:support@xenovadigital.com", label: "Contact" },
       ],

@@ -16,7 +16,7 @@ export type WaitlistState = {
 export type SkillState = { status: "idle" | "success" | "error" };
 
 /**
- * The early access form. Server Actions are public POST endpoints, so every input is
+ * The beta list form. Server Actions are public POST endpoints, so every input is
  * treated as hostile; the shared signUp() does the rate limiting and validation, and
  * Next.js already rejects cross-origin calls.
  */
@@ -33,7 +33,7 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   const email = formData.get("email");
   return {
     status: "success",
-    message: "You're on the list. We'll email you when early access opens.",
+    message: "You're on the beta list. We'll email you when your invite is ready.",
     // Echoed back to the person who typed it, and only when it was really saved.
     email: result.saved && typeof email === "string" ? email : undefined,
   };

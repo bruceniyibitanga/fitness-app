@@ -19,7 +19,7 @@ export function Footer() {
               <br />
               <span className="text-accent">{footer.sign[1]}</span>
             </p>
-            <p className="mono mt-8 text-[10px] text-muted">{site.platforms.join(" · ")} · Early access soon</p>
+            <p className="mono mt-8 text-[10px] text-muted">{site.platforms.join(" · ")} · In beta testing</p>
           </div>
 
           {footer.columns.map((column, i) => (
