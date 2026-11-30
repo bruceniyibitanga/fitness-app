@@ -136,8 +136,8 @@ export default function PlanSheet() {
           </tbody>
         </table>
         <p className="mt-4 text-[10px] text-soft">
-          Want this to adjust itself? Levitx sets every target and moves you up when you&apos;ve earned it. In beta on Android and Wear
-          OS: {site.url.replace(/^https?:\/\//, "")}
+          Want this to adjust itself? Levitx sets every target and moves you up when you&apos;ve earned it. In beta testing on
+          Android and Wear OS. Early access: {site.url.replace(/^https?:\/\//, "")}
         </p>
         <SheetFooter page={2} />
       </section>

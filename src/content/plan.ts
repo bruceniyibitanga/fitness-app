@@ -159,7 +159,7 @@ export const beginnerPlan = {
   },
   offer: {
     title: "Or let Levi run it for you.",
-    body: "Levitx is this plan with a coach attached. Levi tests where you are, sets every target, moves you up when you've earned it and eases off when you say a session was hard. It's in beta on Android and Wear OS.",
+    body: "Levitx is this plan with a coach attached. Levi tests where you are, sets every target, moves you up when you've earned it and eases off when you say a session was hard. It's in beta testing on Android and Wear OS. Leave your email for early access.",
   },
   faq: [
     {
