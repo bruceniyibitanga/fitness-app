@@ -2,8 +2,30 @@ import "server-only";
 import { serverEnv, type ServerEnv } from "@/lib/env";
 import type { GuideSlug } from "@/content/guides";
 
-/** Where a signup came from. Only allowlisted values ever get here (see signup.ts). */
-export type SignupContext = { guide?: GuideSlug };
+/**
+ * What we know about a signup besides the email: the guide whose plan was asked for,
+ * the page the form was on, and the skill the person said they want first.
+ * Only checked values ever get here (see the actions and source.ts).
+ */
+export type SignupContext = { guide?: GuideSlug; page?: string; skill?: SkillChoice };
+
+/** The answers to "Which skill do you want first?". */
+export const SKILL_CHOICES = ["pull-up", "muscle-up", "front-lever", "planche", "handstand"] as const;
+export type SkillChoice = (typeof SKILL_CHOICES)[number];
+
+export function isSkillChoice(value: unknown): value is SkillChoice {
+  return typeof value === "string" && (SKILL_CHOICES as readonly string[]).includes(value);
+}
+
+/** The contact fields for a signup. Unknown parts are left out, so a later upsert can't blank them. */
+function contactData(context: SignupContext): Record<string, string | boolean> {
+  return {
+    waitlist: true,
+    ...(context.guide ? { guide: context.guide } : {}),
+    ...(context.page ? { source: context.page } : {}),
+    ...(context.skill ? { skill: context.skill } : {}),
+  };
+}
 
 export interface WaitlistRepository {
   /** Saves an email. Adding one that's already there is not an error. */
@@ -22,7 +44,9 @@ const TIMEOUT_MS = 5_000;
  *
  * Contacts get `waitlist: true` in their data, so a Plunk segment on that
  * field gives the launch list. People who sign up for a guide's plan also get
- * `guide: "<slug>"`, so you can see which guides bring people in.
+ * `guide: "<slug>"`, every signup gets `source: "<page path>"` when we know it,
+ * and people who answer the skill question get `skill`. Together they show which
+ * pages bring people in and what they came for.
  */
 export class PlunkWaitlistRepository implements WaitlistRepository {
   private static readonly API = "https://next-api.useplunk.com";
@@ -45,7 +69,7 @@ export class PlunkWaitlistRepository implements WaitlistRepository {
         // Joining the list is the opt-in. Set it explicitly: Plunk's docs
         // disagree on whether new contacts default to subscribed.
         subscribed: true,
-        data: { waitlist: true, ...(context.guide ? { guide: context.guide } : {}) },
+        data: contactData(context),
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -104,7 +128,9 @@ export class SupabaseWaitlistRepository implements WaitlistRepository {
 export class DevLogWaitlistRepository implements WaitlistRepository {
   async add(email: string, context: SignupContext = {}): Promise<void> {
     const [name, domain] = email.split("@");
-    const from = context.guide ? ` (guide: ${context.guide})` : "";
+    const from = Object.entries(contactData(context))
+      .map(([key, value]) => ` ${key}=${value}`)
+      .join("");
     console.info(`[waitlist:dev] would save ${name?.slice(0, 2)}***@${domain}${from}`);
   }
 }

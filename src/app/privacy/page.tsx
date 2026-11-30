@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 // This is the privacy policy Google Play links to, so it has to match what the
 // apps actually do. When a feature changes what the app keeps or sends, change
 // this page in the same pull request, and the date below with it.
-const updated = "16 November 2026";
+const updated = "30 November 2026";
 
 type Section = { title: string; body: string[] };
 
@@ -68,7 +68,9 @@ const website: Section[] = [
   {
     title: "What we collect",
     body: [
-      "If you join the early access list, or download a free plan from one of our guides, we keep your email address and, for a plan, which guide it was for. That's it. This site doesn't use analytics, ad trackers or third-party cookies. If you switch between light and dark, one small cookie remembers that choice. It holds only the word light or dark, and nothing about you.",
+      "If you join the early access list, or download a free plan from one of our guides, we keep your email address, the page of this site you were on, and, for a plan, which guide it was for. If you answer the question about which skill you want first, we keep that answer with your email.",
+      "We count visits with Vercel Web Analytics, which uses no cookies and doesn't follow you across sites or between days. It records the page, the site that sent you here, your country, and your browser and device type. We also count how many people join the list or ask for a plan, and from which page. None of these counts are tied to your email or can identify you. This site has no ad trackers and no third-party cookies.",
+      "If you switch between light and dark, one small cookie remembers that choice. It holds only the word light or dark, and nothing about you.",
     ],
   },
   {
@@ -80,7 +82,7 @@ const website: Section[] = [
   {
     title: "Where it's stored",
     body: [
-      "With Plunk (useplunk.com), the email service we use to send updates. Our server sends it there over HTTPS. Plunk stores it under its own privacy policy, and may store it outside Australia.",
+      "Your email and the details kept with it are stored with Plunk (useplunk.com), the email service we use to send updates. Our server sends them there over HTTPS. Plunk stores them under its own privacy policy, and may store them outside Australia. The visit counts are held by Vercel, which hosts this site.",
     ],
   },
   {

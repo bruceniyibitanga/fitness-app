@@ -40,6 +40,13 @@ describe("PlunkWaitlistRepository", () => {
     expect(JSON.parse(init?.body as string).data).toEqual({ waitlist: true, guide: "planche" });
   });
 
+  it("sends the page and the chosen skill when it has them, and nothing it doesn't", async () => {
+    const fetchFn = vi.fn<typeof fetch>(async () => new Response("{}", { status: 200 }));
+    await new PlunkWaitlistRepository(KEY, fetchFn).add("a@example.com", { page: "/", skill: "pull-up" });
+    const [, init] = fetchFn.mock.calls[0]!;
+    expect(JSON.parse(init?.body as string).data).toEqual({ waitlist: true, source: "/", skill: "pull-up" });
+  });
+
   it("treats an existing contact (200) as success", async () => {
     await expect(new PlunkWaitlistRepository(KEY, okFetch(200)).add("a@example.com")).resolves.toBeUndefined();
   });
