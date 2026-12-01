@@ -6,15 +6,9 @@ import { MaskedPhoto } from "@/components/ui/MaskedPhoto";
 import { FaqList } from "@/components/ui/FaqList";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { GuideCard } from "@/components/guides/parts";
+import { longDate } from "@/lib/dates";
 
 const num = (n: number) => String(n).padStart(2, "0");
-
-/** "30 November 2026" from an ISO date, without depending on the server's time zone. */
-function longDate(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  return `${day} ${names.at((month ?? 1) - 1)} ${year}`;
-}
 
 /**
  * The free beginner plan, on the same ruled grid as the home page and the guides.
