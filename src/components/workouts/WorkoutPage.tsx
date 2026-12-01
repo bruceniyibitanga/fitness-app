@@ -165,8 +165,13 @@ function Exercises({ workout, n }: { workout: Workout; n: string }) {
           <NumberedTitle id="exercises-title" n={n} label="The exercises" title="Easiest first." />
         </div>
         <ol className="grid gap-px border-t border-line bg-line md:grid-cols-2">
-          {workout.exercises.map((exercise, i) => (
-            <li key={exercise.name} id={exerciseAnchor(exercise.name)} className="reveal scroll-mt-8 bg-bg p-[clamp(24px,3vw,40px)]">
+          {workout.exercises.map((exercise, i, all) => (
+            <li
+              key={exercise.name}
+              id={exerciseAnchor(exercise.name)}
+              // An odd count would leave an empty cell in the two-column grid, so the last card spans both.
+              className={`reveal scroll-mt-8 bg-bg p-[clamp(24px,3vw,40px)] ${all.length % 2 === 1 && i === all.length - 1 ? "md:col-span-2" : ""}`}
+            >
               <div className="flex items-baseline justify-between gap-6">
                 <p className="mono text-[11px] text-accent">{num(i + 1)}</p>
                 <p className="mono text-[11px] text-text">{exercise.target}</p>

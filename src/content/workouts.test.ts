@@ -86,7 +86,7 @@ describe("workouts", () => {
 
   it("finds workouts by slug and rejects unknown ones", () => {
     expect(getWorkout("back")?.name).toBe("Back");
-    expect(getWorkout("chest")).toBeUndefined();
+    expect(getWorkout("arms")).toBeUndefined();
     expect(getWorkout("")).toBeUndefined();
   });
 
