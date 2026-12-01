@@ -9,16 +9,9 @@ import { FaqList } from "@/components/ui/FaqList";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { GuideCard } from "@/components/guides/parts";
 import { longDate } from "@/lib/dates";
+import { anchorId } from "@/lib/anchor";
 
 const num = (n: number) => String(n).padStart(2, "0");
-
-/** A stable in-page id for an exercise card, so the session table can link to it. */
-export function exerciseAnchor(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 /**
  * A workout for one muscle group, on the same ruled grid as the guides: the answer, a
@@ -99,7 +92,7 @@ function Header({ workout }: { workout: Workout }) {
 /** Links an exercise name to its card further down the page. */
 function ExerciseLink({ name }: { name: string }) {
   return (
-    <a href={`#${exerciseAnchor(name)}`} className="underline decoration-tick underline-offset-4 hover:text-accent hover:decoration-accent">
+    <a href={`#${anchorId(name)}`} className="underline decoration-tick underline-offset-4 hover:text-accent hover:decoration-accent">
       {name}
     </a>
   );
@@ -166,7 +159,7 @@ function Exercises({ workout, n }: { workout: Workout; n: string }) {
         </div>
         <ol className="grid gap-px border-t border-line bg-line md:grid-cols-2">
           {workout.exercises.map((exercise, i) => (
-            <li key={exercise.name} id={exerciseAnchor(exercise.name)} className="reveal scroll-mt-8 bg-bg p-[clamp(24px,3vw,40px)]">
+            <li key={exercise.name} id={anchorId(exercise.name)} className="reveal scroll-mt-8 bg-bg p-[clamp(24px,3vw,40px)]">
               <div className="flex items-baseline justify-between gap-6">
                 <p className="mono text-[11px] text-accent">{num(i + 1)}</p>
                 <p className="mono text-[11px] text-text">{exercise.target}</p>
