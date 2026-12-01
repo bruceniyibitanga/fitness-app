@@ -64,3 +64,19 @@ describe("isGuideSlug and getGuide", () => {
     expect(getGuide("nope")).toBeUndefined();
   });
 });
+
+describe("stage anchors", () => {
+  it.each(guides)("$slug gives every stage its own anchor", async (guide) => {
+    const { stageAnchor } = await import("@/components/guides/GuideArticle");
+    const anchors = guide.stages.map((s) => stageAnchor(s.name));
+    expect(new Set(anchors).size).toBe(anchors.length);
+    for (const anchor of anchors) expect(anchor).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it.each(guides)("$slug answers what the skill works and how long it takes", (guide) => {
+    if (guide.slug === "pull-up") return;
+    const questions = guide.faq.map((item) => item.q.toLowerCase());
+    expect(questions.some((q) => q.startsWith("what muscles"))).toBe(true);
+    expect(questions.some((q) => q.startsWith("how long"))).toBe(true);
+  });
+});

@@ -4,7 +4,7 @@ import { photos } from "@/content/photos";
 import { site } from "@/content/site";
 
 /** When the guides were last reviewed. Bump this when the advice changes. */
-export const GUIDES_UPDATED = "2026-11-20";
+export const GUIDES_UPDATED = "2026-12-01";
 
 const publisher = { "@id": `${site.url}/#publisher` };
 

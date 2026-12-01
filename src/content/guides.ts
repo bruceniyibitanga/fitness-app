@@ -158,9 +158,9 @@ export const guides: Guide[] = [
   {
     slug: "muscle-up",
     skill: "Muscle-up",
-    title: "How to Do a Muscle-Up: Progressions and Free Plan",
+    title: "How to Do a Muscle-Up: Progression, Mistakes, Free Plan",
     description:
-      "Learn the muscle-up step by step: the pull-up and dip numbers to hit first, seven progressions with pass tests, common mistakes and a free printable plan.",
+      "Muscle-up progression, step by step: the pull-up and dip numbers to hit first, seven stages with pass tests, bar vs rings, common mistakes and a free plan.",
     h1: "How to do a muscle-up",
     answer:
       "A muscle-up takes you from hanging under a bar to holding yourself above it in one move: a fast, high pull, a quick lean over the bar, then a dip to straight arms. Build 10 strict pull-ups and 10 straight-bar dips first, then train the high pull and the turn over the bar.",
@@ -180,7 +180,7 @@ export const guides: Guide[] = [
       { name: "Pull-ups", pass: "10 strict reps from a dead hang", cue: "Chin clearly over the bar, no kick, full hang at the bottom." },
       { name: "Chest-to-bar pull-ups", pass: "5 reps, bar touches below the collarbone", cue: "Drive the elbows back and pull the bar toward your sternum." },
       { name: "Explosive pull-ups", pass: "3 reps that bring the bar to your lower chest", cue: "Pull as fast as you can, up and slightly back, not just up." },
-      { name: "Slow negatives", pass: "3 lowerings of 5 seconds through the turn", cue: "Start on top, lower slowly and keep the bar close as you pass the transition." },
+      { name: "Slow muscle-up negatives", pass: "3 lowerings of 5 seconds through the turn", cue: "Start on top, lower slowly and keep the bar close as you pass the transition." },
       { name: "First muscle-up", pass: "1 clean rep, both arms turning together", cue: "Pull high, throw the chest over the bar, then finish with a dip." },
     ],
     mistakes: [
@@ -225,6 +225,10 @@ export const guides: Guide[] = [
         a: "There's no fair single answer. It depends on your strength now, your bodyweight and how often you train. Ten strict pull-ups and ten dips are the usual starting line. From there it's weeks of steady practice rather than days, and the slow negatives tend to be what makes it click.",
       },
       {
+        q: "What muscles does a muscle-up work?",
+        a: "The pull works your lats, upper back and biceps. The turn over the bar loads your wrists, forearms and chest. The finish is a dip, which works your triceps, chest and the front of your shoulders. Your core keeps you tight and stops the swing.",
+      },
+      {
         q: "Do I need a false grip for a bar muscle-up?",
         a: "No. On a bar, a normal overhand grip works, with your hands a little over the top of the bar. A false grip matters much more on rings, where the wrist has to stay over the ring through the turn.",
       },
@@ -246,9 +250,9 @@ export const guides: Guide[] = [
   {
     slug: "front-lever",
     skill: "Front lever",
-    title: "How to Do a Front Lever: Progressions and Free Plan",
+    title: "How to Do a Front Lever: Progression From Tuck to Full",
     description:
-      "Learn the front lever from tuck to full: five stages with pass tests, the mistakes that stall progress, a sample week and a free printable training plan.",
+      "Front lever progression from tuck to full: five stages with pass tests, the muscles it works, the mistakes that stall it, a sample week and a free plan.",
     h1: "How to do a front lever",
     answer:
       "A front lever is a straight-arm hold under a bar or rings with your body level and facing up. Your lats and core do most of the work. Learn it in stages, from a tuck to a full lever, and move on only when each hold is clean with straight arms.",
@@ -264,7 +268,7 @@ export const guides: Guide[] = [
     before: ["8 to 10 strict pull-ups", "A 30 second hollow body hold", "An active hang with the shoulders drawn down"],
     stages: [
       { name: "Tuck front lever", pass: "15 s with straight arms", cue: "Knees to chest, back level with the floor, push the bar toward your hips." },
-      { name: "Advanced tuck", pass: "10 to 15 s with a flat back", cue: "Open the hips until the thighs sit at a right angle to your body. Keep the back flat." },
+      { name: "Advanced tuck front lever", pass: "10 to 15 s with a flat back", cue: "Open the hips until the thighs sit at a right angle to your body. Keep the back flat." },
       { name: "One-leg front lever", pass: "10 s each side", cue: "One leg long, one tucked. Swap legs every set." },
       { name: "Straddle front lever", pass: "5 to 10 s", cue: "Legs wide, body straight from the shoulders to the hips." },
       { name: "Full front lever", pass: "5 s with legs together", cue: "Squeeze the glutes, point the toes and don't let the hips drop." },
@@ -307,6 +311,14 @@ export const guides: Guide[] = [
     weekNote: "Stop each hold before your arms bend or your hips drop. A clean 6 seconds beats a messy 12.",
     faq: [
       {
+        q: "How long does it take to learn a front lever?",
+        a: "Usually months, not weeks. Height and bodyweight matter: a longer, heavier body makes a longer lever. A clean 15 second tuck with straight arms is the first real milestone, and each stage after that is a bigger jump than the last.",
+      },
+      {
+        q: "What muscles does the front lever work?",
+        a: "Mainly your lats, which pull your straight arms down towards your hips. The muscles between your shoulder blades keep your shoulders set, your abs and glutes stop your hips sagging, and your biceps work hard to protect the straight elbow.",
+      },
+      {
         q: "Is the front lever harder than the back lever?",
         a: "For most people, yes. The back lever lets the chest and shoulders share the load, while the front lever leans hard on the lats and core. Plenty of people learn the back lever first, but you don't need it to start front lever training.",
       },
@@ -332,9 +344,9 @@ export const guides: Guide[] = [
   {
     slug: "planche",
     skill: "Planche",
-    title: "How to Do a Planche: Progressions and Free Plan",
+    title: "How to Do a Planche: Progression From Lean to Full",
     description:
-      "Learn the planche safely: wrist prep, six stages from lean to full with pass tests, the mistakes to avoid, a sample week and a free printable training plan.",
+      "Planche progression from lean to full: wrist prep, six stages with pass tests, pseudo planche push-ups, mistakes to avoid and a free printable plan.",
     h1: "How to do a planche",
     answer:
       "A planche is a straight-arm hold with your body level above the floor, held up by your hands alone. Your shoulders lean well past your wrists to balance it. It's one of the hardest bodyweight skills, so work through a lean, a tuck and a straddle, and look after your wrists from day one.",
@@ -402,6 +414,10 @@ export const guides: Guide[] = [
         a: "Longer than most skills. The planche needs a lot of straight-arm pushing strength, and tendons adapt more slowly than muscles. Think in months for a solid tuck and longer for the straddle and full. Steady sessions beat heroic ones.",
       },
       {
+        q: "What muscles does the planche work?",
+        a: "Mostly the front of your shoulders. Your chest, triceps and biceps keep your arms locked, the muscles around your shoulder blades push them forward, and your abs and glutes hold your body level. Your wrists and forearms carry the load the whole time.",
+      },
+      {
         q: "Should I use parallettes for the planche?",
         a: "They help. Parallettes keep the wrists straighter and give you room to lean, and many people find tuck holds easier on them. The floor works too, as long as you warm your wrists up well.",
       },
@@ -423,9 +439,9 @@ export const guides: Guide[] = [
   {
     slug: "handstand",
     skill: "Handstand",
-    title: "How to Do a Handstand: Wall to Freestanding, Free Plan",
+    title: "How to Do a Handstand: Wall to Freestanding Progression",
     description:
-      "Learn a handstand from the wall to freestanding: how to bail safely, six stages with pass tests, common mistakes, a sample week and a free printable plan.",
+      "Handstand progression from the wall to freestanding: how to bail safely, six stages with pass tests, common mistakes, a sample week and a free plan.",
     h1: "How to do a handstand",
     answer:
       "A handstand is balancing upside down on your hands with your body in one straight line. Start against a wall to build strength and shape, learn to bail out safely, then practise kicking up and balancing away from the wall with small corrections from your fingers.",
@@ -491,6 +507,10 @@ export const guides: Guide[] = [
       {
         q: "How long does it take to learn a freestanding handstand?",
         a: "It's a balance skill, so once you can hold 60 seconds against the wall, practice time matters more than strength. Short daily sessions tend to beat one long weekly one. Expect weeks of attempts before your first 10 second hold.",
+      },
+      {
+        q: "What muscles does a handstand work?",
+        a: "Mostly your shoulders and triceps, which hold you up on locked arms, plus the muscles that keep your shoulders pushed tall. Your fingers and forearms make the balance corrections, and your abs and glutes keep your body in a straight line.",
       },
       {
         q: "Should I practise chest to wall or back to wall?",
