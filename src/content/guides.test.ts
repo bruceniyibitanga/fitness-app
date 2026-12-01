@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GUIDE_SLUGS, getGuide, guideHub, guides, isGuideSlug } from "./guides";
+import { anchorId } from "@/lib/anchor";
 import { photos } from "./photos";
 
 const words = (text: string) => text.trim().split(/\s+/).length;
@@ -66,9 +67,8 @@ describe("isGuideSlug and getGuide", () => {
 });
 
 describe("stage anchors", () => {
-  it.each(guides)("$slug gives every stage its own anchor", async (guide) => {
-    const { stageAnchor } = await import("@/components/guides/GuideArticle");
-    const anchors = guide.stages.map((s) => stageAnchor(s.name));
+  it.each(guides)("$slug gives every stage its own anchor", (guide) => {
+    const anchors = guide.stages.map((s) => anchorId(s.name));
     expect(new Set(anchors).size).toBe(anchors.length);
     for (const anchor of anchors) expect(anchor).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
