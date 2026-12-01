@@ -210,8 +210,16 @@ export const faq = {
       a: "Yes, on Wear OS. The watch runs your sets, holds and rest timers, so your phone can stay in your bag. Workouts you finish on the watch go back to your phone's history.",
     },
     {
+      q: "How is Levitx different from other calisthenics apps?",
+      a: "Most calisthenics apps give you a library of workouts or a fixed program. Levitx plans each session from your last ones: it moves you to a harder version when you've earned it, eases off when a session was hard or something hurts, and brings you back gently after time off. Every change comes with a one-line reason.",
+    },
+    {
+      q: "Does Levitx need an internet connection?",
+      a: "No. Levitx runs entirely on your phone and watch, so it works in a park with no signal. Nothing about your training is sent anywhere.",
+    },
+    {
       q: "Is my training data private?",
-      a: "Your training stays on your phone, in an encrypted database. Levitx has no account, no server, no ads and no analytics, so there's nothing to sign up for. You can delete everything from the app's settings at any time.",
+      a: "Your training stays on your phone, in an encrypted database. The app has no account, no server, no ads and no analytics, so there's nothing to sign up for. You can delete everything from the app's settings at any time.",
     },
     {
       q: "Is Levitx a medical app?",
