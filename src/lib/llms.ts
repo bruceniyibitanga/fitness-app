@@ -1,6 +1,7 @@
 import { calculator, coach, faq, path, privacy, site, skills } from "@/content/site";
 import { guides } from "@/content/guides";
 import { beginnerPlan } from "@/content/plan";
+import { workouts } from "@/content/workouts";
 
 /**
  * A plain-text summary of Levitx for AI assistants and crawlers that read /llms.txt
@@ -38,6 +39,13 @@ export function llmsText(): string {
       ...g.stages.map((s, i) => `${i + 1}. ${s.name}: pass with ${s.pass}.`),
       "",
     ]),
+    "## Workouts by muscle group",
+    ...workouts.flatMap((w) => [
+      `### [${w.h1.join(" ")}](${site.url}/workouts/${w.slug})`,
+      w.answer,
+      ...w.exercises.map((e, i) => `${i + 1}. ${e.name}: ${e.target}.`),
+      "",
+    ]),
     "## Privacy",
     `${privacy.title} ${privacy.facts.join(", ")}. ${privacy.body}`,
     "",
@@ -52,6 +60,7 @@ export function llmsText(): string {
     `- [Push-up weight calculator](${site.url}/#calculator)`,
     `- [Free beginner calisthenics plan](${site.url}${beginnerPlan.path})`,
     `- [Skill guides](${site.url}/guides)`,
+    `- [Workouts by muscle group](${site.url}/workouts)`,
     `- [Privacy policy](${site.url}/privacy)`,
     `- [${site.publisher.name}](${site.publisher.url})`,
     "",

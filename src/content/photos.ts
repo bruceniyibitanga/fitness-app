@@ -79,6 +79,16 @@ export const photos = {
     alt: "Man kicking up to a handstand beside a concrete wall",
     credit: unsplashCredit("Eduardo Cano Photo Co.", "eduardocanophotoco"),
   },
+  backWorkout: {
+    src: unsplash("photo-1616803928273-39775ac000ca"),
+    alt: "Man holding gymnastic rings at an outdoor gym",
+    credit: unsplashCredit("Fortune Vieyra", "fortunevieyra"),
+  },
+  legWorkout: {
+    src: unsplash("photo-1793488434188-3489d42121c3"),
+    alt: "Man in a deep lunge in warm sunlight",
+    credit: unsplashCredit("Ademola Olatunde", "jacksoncreative"),
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;

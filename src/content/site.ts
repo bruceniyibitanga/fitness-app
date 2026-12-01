@@ -22,6 +22,7 @@ export const site = {
 export const nav = [
   { href: "/#coach", label: "Meet Levi" },
   { href: "/guides", label: "Guides" },
+  { href: "/workouts", label: "Workouts" },
   { href: "/calisthenics-workout-plan", label: "Free plan" },
   { href: "/#calculator", label: "Calculator" },
   { href: "/#faq", label: "FAQ" },
@@ -256,6 +257,7 @@ export const footer = {
       links: [
         { href: "/#coach", label: "Meet Levi" },
         { href: "/guides", label: "Skill guides" },
+        { href: "/workouts", label: "Workouts by muscle" },
         { href: "/calisthenics-workout-plan", label: "Free beginner plan" },
         { href: "/#calculator", label: "Push-up calculator" },
         { href: "/#faq", label: "FAQ" },
