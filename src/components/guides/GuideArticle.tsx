@@ -6,6 +6,13 @@ import { FaqList } from "@/components/ui/FaqList";
 import { PlanOffer } from "./PlanOffer";
 import { Breadcrumbs, GuideCard, GuideTitle, StageMeter } from "./parts";
 
+/** "Tuck planche" → "tuck-planche": a stable anchor, so search results and people can link to one stage. */
+export const stageAnchor = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 /** A two-digit section number, like "01". */
 const num = (n: number) => String(n).padStart(2, "0");
 
@@ -102,7 +109,8 @@ function Stages({ guide, n }: { guide: Guide; n: string }) {
           {guide.stages.map((stage, i) => (
             <li
               key={stage.name}
-              className="step-on grid grid-cols-[56px_1fr] gap-4 border-t border-line py-9 first:border-t-0 first:pt-0 md:grid-cols-[72px_1fr] md:first:border-t md:first:pt-9"
+              id={stageAnchor(stage.name)}
+              className="scroll-mt-8 step-on grid grid-cols-[56px_1fr] gap-4 border-t border-line py-9 first:border-t-0 first:pt-0 md:grid-cols-[72px_1fr] md:first:border-t md:first:pt-9"
             >
               <span className="mono pt-2 text-[12px] text-accent">{num(i + 1)}</span>
               <div>
