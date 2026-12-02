@@ -97,6 +97,7 @@ private fun TabContent(tab: MainTab, navigation: MainNavigation, onSelect: (Main
             onOpenWorkout = navigation.onOpenWorkout,
             onOpenExercise = navigation.onOpenExercise,
             onOpenWeekReview = navigation.onOpenWeekReview,
+            onOpenProgress = navigation.onOpenProgress,
         )
 
         MainTab.TRAIN -> TrainRoute(

@@ -1,10 +1,12 @@
 package app.levitx.phone.today
 
 import app.levitx.core.coach.Coach
+import app.levitx.core.history.WorkoutRecord
 import app.levitx.phone.MainDispatcherRule
 import app.levitx.phone.workout.WorkoutStarter
 import app.levitx.testing.FakeCoachRepository
 import app.levitx.testing.FakeEquipmentRepository
+import app.levitx.testing.FakeHistoryRepository
 import app.levitx.testing.FakeTrainingClock
 import app.levitx.testing.FakeWorkoutDraftRepository
 import app.levitx.testing.coachState
@@ -33,10 +35,11 @@ class TodayViewModelTest {
     private val coachRepository = FakeCoachRepository(coachState(), drafts)
     private val clock = FakeTrainingClock()
     private val equipment = FakeEquipmentRepository()
+    private val history = FakeHistoryRepository()
 
     // Lazy, so it is built after the rule has swapped in the test main dispatcher.
     private val viewModel by lazy {
-        TodayViewModel(coachRepository, Coach(), clock, WorkoutStarter(drafts, clock), equipment, dispatcher)
+        TodayViewModel(coachRepository, Coach(), clock, WorkoutStarter(drafts, clock), equipment, history, dispatcher)
     }
 
     private val ready: TodayUiState.Ready
@@ -101,5 +104,22 @@ class TodayViewModelTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         viewModel.answerWeighIn(kg = 5.0)
         assertNull(equipment.bodyweightKg)
+    }
+
+    @Test
+    fun theProgressCardWaitsForAFirstWorkout() = runTest {
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        assertTrue(ready.weeks.isEmpty())
+    }
+
+    @Test
+    fun theProgressCardCountsWorkoutsPerWeekOldestFirst() = runTest {
+        val day = 24L * 60 * 60 * 1_000
+        history.workouts.value = listOf(
+            WorkoutRecord("a", clock.now - day - 60_000, clock.now - day, emptyList()),
+            WorkoutRecord("b", clock.now - 9 * day - 60_000, clock.now - 9 * day, emptyList()),
+        )
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        assertEquals(listOf(0, 0, 0, 0, 1, 1), ready.weeks)
     }
 }

@@ -122,6 +122,7 @@ private val noTodayActions =
         onAcknowledgeWeightNotice = {},
         onOpenExercise = {},
         onOpenWeekReview = {},
+        onOpenProgress = {},
     )
 
 /** Someone after a muscle-up who can do a pull-up and has a bar. */
@@ -244,11 +245,19 @@ fun TodayScreenshot() {
                     hasWorkoutInProgress = false,
                     sessionsLastWeek = 1,
                     sessionsPerWeek = 3,
+                    weeks = listOf(2, 3, 1, 3, 3, 1),
                 ),
                 actions = noTodayActions,
             )
         }
     }
+}
+
+@PreviewTest
+@Preview(name = "06b Today, scrolled to the progress card", widthDp = 390, heightDp = 1300)
+@Composable
+fun TodayProgressScreenshot() {
+    TodayScreenshot()
 }
 
 @PreviewTest

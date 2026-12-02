@@ -165,6 +165,12 @@
     <string name="today_rest_label">TODAY</string>
     <string name="today_resume">Resume session</string>
     <string name="today_minutes">%1$d MIN</string>
+    <string name="today_progress_label">PROGRESS</string>
+    <string name="today_progress_open">SEE PROGRESS</string>
+    <plurals name="today_progress_total">
+        <item quantity="one">%1$d workout in the last six weeks</item>
+        <item quantity="other">%1$d workouts in the last six weeks</item>
+    </plurals>
     <string name="today_rest_title">Rest today</string>
     <string name="today_rest_body">Nothing is safe to train today. If something hurts, see a physio or GP.</string>
     <string name="today_check_label">BEFORE YOU START</string>

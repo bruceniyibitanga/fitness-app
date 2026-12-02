@@ -61,6 +61,7 @@ fun TodayRoute(
     onOpenWorkout: () -> Unit,
     onOpenExercise: (String) -> Unit,
     onOpenWeekReview: () -> Unit,
+    onOpenProgress: () -> Unit,
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -76,6 +77,7 @@ fun TodayRoute(
             onAcknowledgeWeightNotice = viewModel::acknowledgeWeightNotice,
             onOpenExercise = onOpenExercise,
             onOpenWeekReview = onOpenWeekReview,
+            onOpenProgress = onOpenProgress,
         ),
     )
 }
@@ -89,6 +91,7 @@ fun TodayRoute(
  * @property onAcknowledgeWeightNotice Marks the weight notice as read.
  * @property onOpenExercise Opens an exercise's detail by id.
  * @property onOpenWeekReview Opens last week's review.
+ * @property onOpenProgress Opens Progress.
  */
 data class TodayActions(
     val onStart: (SuggestionChoice?) -> Unit,
@@ -97,6 +100,7 @@ data class TodayActions(
     val onAcknowledgeWeightNotice: () -> Unit,
     val onOpenExercise: (String) -> Unit,
     val onOpenWeekReview: () -> Unit,
+    val onOpenProgress: () -> Unit,
 )
 
 /**
@@ -174,6 +178,7 @@ private fun ColumnScope.Ready(state: TodayUiState.Ready, actions: TodayActions) 
             SuggestionCard(suggestion, choice, onChoose = { choice = it }, actions.onStart, actions.onRest)
         }
         if (shown != null) SessionList(shown, onExerciseClick = actions.onOpenExercise)
+        if (state.weeks.isNotEmpty()) ProgressCard(state.weeks, actions.onOpenProgress)
     }
     if (shown != null && (suggestion == null || comeback != null)) {
         StartBar(shown, resuming = state.hasWorkoutInProgress, comeback = comeback != null, choice, actions.onStart)
@@ -265,6 +270,7 @@ private fun TodayScreenPreview() {
                 onAcknowledgeWeightNotice = {},
                 onOpenExercise = {},
                 onOpenWeekReview = {},
+                onOpenProgress = {},
             ),
         )
     }

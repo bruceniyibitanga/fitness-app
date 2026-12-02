@@ -5,12 +5,15 @@ import androidx.lifecycle.viewModelScope
 import app.levitx.core.coach.Coach
 import app.levitx.core.coach.SuggestionChoice
 import app.levitx.core.coach.WeighInPrompt
+import app.levitx.core.history.Progress
 import app.levitx.core.history.WeekReviews
+import app.levitx.core.history.WorkoutRecord
 import app.levitx.core.load.LoadLimits
 import app.levitx.data.DefaultDispatcher
 import app.levitx.data.coach.CoachPrompt
 import app.levitx.data.coach.CoachRepository
 import app.levitx.data.equipment.EquipmentRepository
+import app.levitx.data.history.HistoryRepository
 import app.levitx.data.time.TrainingClock
 import app.levitx.phone.handlingDataFailures
 import app.levitx.phone.isExpectedDataFailure
@@ -42,7 +45,8 @@ private const val WEEK_MILLIS = 7L * 24 * 60 * 60 * 1_000
  * Today: asks the coach for the next session and starts it.
  *
  * Starting goes through [WorkoutStarter], which saves the workout as the
- * draft before the workout screen opens.
+ * draft before the workout screen opens. Stored workouts feed the small
+ * progress card at the bottom; Progress itself has the full picture.
  */
 @HiltViewModel
 class TodayViewModel @Inject constructor(
@@ -51,11 +55,16 @@ class TodayViewModel @Inject constructor(
     private val clock: TrainingClock,
     private val starter: WorkoutStarter,
     private val equipment: EquipmentRepository,
+    history: HistoryRepository,
     @DefaultDispatcher defaultDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     /** The current screen state. */
     val uiState: StateFlow<TodayUiState> =
-        combine(coachRepository.observeState(), starter.observeInProgress()) { state, inProgress ->
+        combine(
+            coachRepository.observeState(),
+            starter.observeInProgress(),
+            history.observeWorkouts(),
+        ) { state, inProgress, workouts ->
             if (state == null) {
                 TodayUiState.Loading
             } else {
@@ -69,6 +78,7 @@ class TodayViewModel @Inject constructor(
                     weekReviewDue = weekBounds(now, ZoneId.systemDefault()).let { week ->
                         WeekReviews.isDue(state.model, week.lastWeekFromEpochMillis, week.thisWeekFromEpochMillis)
                     },
+                    weeks = recentWeeks(workouts, now),
                     weighIn = state.model.weighIns.lastOrNull()
                         .let { last -> WeighInAsk(last?.kg, last?.atEpochMillis) }
                         .takeIf {
@@ -141,3 +151,7 @@ class TodayViewModel @Inject constructor(
         }
     }
 }
+
+/** Workouts in each of the last [TODAY_WEEKS] weeks, oldest first, or empty when there were none. */
+private fun recentWeeks(workouts: List<WorkoutRecord>, nowEpochMillis: Long): List<Int> =
+    Progress.workoutsPerWeek(workouts, TODAY_WEEKS, nowEpochMillis).takeIf { weeks -> weeks.any { it > 0 } }.orEmpty()
