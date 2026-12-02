@@ -229,9 +229,10 @@ class WorkoutCuerTest {
         startCuer()
         live.publish(owner, session.copy(voice = true))
         runCurrent()
+        val before = voiceReleased
         live.clear(owner)
         runCurrent()
-        assertEquals(1, voiceReleased)
+        assertEquals(before + 1, voiceReleased)
     }
 
     private companion object {

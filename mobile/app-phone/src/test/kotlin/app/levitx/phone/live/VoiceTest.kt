@@ -26,9 +26,9 @@ class VoiceTest {
     @Test
     fun onlyAnInstalledOfflineVoiceInTheLanguageIsPicked() {
         val options = listOf(
-            voice("online", offline = false, quality = 500),
-            voice("not-installed", installed = false, quality = 500),
-            voice("french", language = "fr", quality = 500),
+            voice("online", quality = 500).copy(offline = false),
+            voice("not-installed", quality = 500).copy(installed = false),
+            voice("french", quality = 500).copy(language = "fr"),
             voice("offline", quality = 100),
         )
         assertEquals("offline", pickVoice(options, language = "en", country = "AU")?.name)
@@ -49,15 +49,10 @@ class VoiceTest {
     @Test
     fun noUsableVoiceMeansNone() {
         assertNull(pickVoice(emptyList(), language = "en", country = "AU"))
-        assertNull(pickVoice(listOf(voice("online", offline = false)), language = "en", country = "AU"))
+        assertNull(pickVoice(listOf(voice("online").copy(offline = false)), language = "en", country = "AU"))
     }
 
-    private fun voice(
-        name: String,
-        language: String = "en",
-        country: String = "AU",
-        offline: Boolean = true,
-        installed: Boolean = true,
-        quality: Int = 300,
-    ) = VoiceOption(name, language, country, offline, installed, quality)
+    /** An installed offline English voice. */
+    private fun voice(name: String, country: String = "AU", quality: Int = 300) =
+        VoiceOption(name, language = "en", country = country, offline = true, installed = true, quality = quality)
 }

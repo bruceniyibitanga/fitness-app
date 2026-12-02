@@ -112,13 +112,17 @@ internal class DeviceVoice @Inject constructor(@param:ApplicationContext private
     private fun words(phrase: Spoken): String = when (phrase) {
         is Spoken.NextUp -> when (phrase.wording) {
             NextUpWording.NEW_EXERCISE -> context.getString(R.string.voice_next_up_new, phrase.exercise)
+
             NextUpWording.SET_OF ->
                 context.getString(R.string.voice_next_up_set, phrase.exercise, phrase.set, phrase.sets)
+
             NextUpWording.LAST_SET -> context.getString(R.string.voice_next_up_last, phrase.exercise)
         }
 
         Spoken.Halfway -> context.getString(R.string.voice_halfway)
+
         Spoken.Target -> context.getString(R.string.voice_target)
+
         Spoken.GatePassed -> context.getString(R.string.voice_gate_passed)
     }
 

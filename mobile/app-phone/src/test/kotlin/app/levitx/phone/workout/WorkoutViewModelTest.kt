@@ -78,6 +78,7 @@ class WorkoutViewModelTest {
 
     @Test
     fun mutingTheWorkoutMutesTheVoiceToo() {
+        assertTrue(viewModel.uiState.value is WorkoutUiState.Active)
         assertTrue(checkNotNull(live.session.value).voice)
         viewModel.toggleSounds()
         assertFalse(checkNotNull(live.session.value).voice)
