@@ -4,6 +4,7 @@ import app.levitx.data.ApplicationScope
 import app.levitx.data.time.TrainingClock
 import app.levitx.phone.workout.Beat
 import app.levitx.phone.workout.Cue
+import app.levitx.phone.workout.Say
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -18,8 +19,8 @@ import kotlinx.coroutines.launch
 private const val AWAKE_MARGIN_MILLIS = 2_000L
 
 /**
- * Beeps and buzzes through a workout, on the device's clock, with the screen
- * on or off.
+ * Beeps, buzzes and speaks through a workout, on the device's clock, with the
+ * screen on or off.
  *
  * It follows [LiveWorkout] and, for each rest or timer, sleeps until the next
  * second that has a cue, plays it, and goes back to sleep. While a cue is due
@@ -34,6 +35,7 @@ class WorkoutCuer @Inject internal constructor(
     private val live: LiveWorkout,
     private val clock: TrainingClock,
     private val output: CueOutput,
+    private val voice: Voice,
     private val awake: KeepAwake,
     @param:ApplicationScope private val scope: CoroutineScope,
 ) {
@@ -56,8 +58,8 @@ class WorkoutCuer @Inject internal constructor(
     /** Plays the cues of every workout published, until cancelled. */
     internal suspend fun follow() {
         live.session
-            // Only what the cues use: a new exercise name mustn't restart a rest countdown.
-            .map { session -> session?.let { CueInput(cueTrack(it), it.passedGate, it.sounds, it.buzzes) } }
+            // Only what the cues use. A change restarts the wait, but never replays a beat already played.
+            .map { session -> session?.let(::cueInput) }
             .distinctUntilChanged()
             // A newer value cancels the wait for the older one's next cue.
             .collectLatest { input ->
@@ -65,6 +67,7 @@ class WorkoutCuer @Inject internal constructor(
                     lastBeat = null
                     lastGate = null
                     output.release()
+                    voice.release()
                 } else {
                     play(input)
                 }
@@ -72,9 +75,11 @@ class WorkoutCuer @Inject internal constructor(
     }
 
     private suspend fun play(input: CueInput) {
+        if (input.voice) voice.prepare()
         input.passedGate?.takeIf { it != lastGate }?.let {
             lastGate = it
             output.play(Cue.DONE, input.sounds, input.buzzes)
+            if (input.voice) voice.say(Spoken.GatePassed)
         }
         val track = input.track ?: return
         try {
@@ -98,9 +103,26 @@ class WorkoutCuer @Inject internal constructor(
         if (lastBeat != track to beat) {
             lastBeat = track to beat
             beat.cue?.let { output.play(it, input.sounds, input.buzzes) }
+            beat.say?.takeIf { input.voice }?.let { voice.say(phrase(it, input)) }
         }
         return track.nextChangeAfter(now)
     }
+
+    /** The words for [say], with the names and numbers from [input]. */
+    private fun phrase(say: Say, input: CueInput): Spoken = when (say) {
+        Say.NEXT_UP -> input.nextUp
+        Say.HALFWAY -> Spoken.Halfway
+        Say.TARGET -> Spoken.Target
+    }
+
+    private fun cueInput(session: LiveSession) = CueInput(
+        track = cueTrack(session),
+        passedGate = session.passedGate,
+        sounds = session.sounds,
+        buzzes = session.buzzes,
+        voice = session.voice,
+        nextUp = Spoken.NextUp(session.exerciseName, session.setNumber, session.setCount),
+    )
 
     /**
      * What the cues depend on.
@@ -109,11 +131,15 @@ class WorkoutCuer @Inject internal constructor(
      * @property passedGate The gate just passed, cheered once.
      * @property sounds True when cues beep.
      * @property buzzes True when cues buzz.
+     * @property voice True when cues are spoken too.
+     * @property nextUp The exercise and set up next, for the voice near the end of rest.
      */
     private data class CueInput(
         val track: CueTrack?,
         val passedGate: String?,
         val sounds: Boolean,
         val buzzes: Boolean,
+        val voice: Boolean,
+        val nextUp: Spoken.NextUp,
     )
 }

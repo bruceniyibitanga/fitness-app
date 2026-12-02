@@ -22,6 +22,10 @@ class WorkoutCuerTest {
     /** Cues played, as (milliseconds since the test started, cue). */
     private val played = mutableListOf<Pair<Long, Cue>>()
     private var released = 0
+
+    /** Phrases said, as (milliseconds since the test started, phrase). */
+    private val said = mutableListOf<Pair<Long, Spoken>>()
+    private var voiceReleased = 0
     private var awake = false
 
     private val session = LiveSession(
@@ -50,6 +54,17 @@ class WorkoutCuerTest {
                 released++
             }
         }
+        val voice = object : Voice {
+            override fun prepare() = Unit
+
+            override fun say(phrase: Spoken) {
+                said += testScheduler.currentTime to phrase
+            }
+
+            override fun release() {
+                voiceReleased++
+            }
+        }
         val keepAwake = object : KeepAwake {
             override fun holdFor(millis: Long) {
                 awake = true
@@ -59,7 +74,7 @@ class WorkoutCuerTest {
                 awake = false
             }
         }
-        val cuer = WorkoutCuer(live, clock, output, keepAwake, backgroundScope)
+        val cuer = WorkoutCuer(live, clock, output, voice, keepAwake, backgroundScope)
         backgroundScope.launch { cuer.follow() }
         runCurrent()
     }
@@ -150,6 +165,73 @@ class WorkoutCuerTest {
         live.clear(owner)
         runCurrent()
         assertEquals(before + 1, released)
+    }
+
+    @Test
+    fun theVoiceSaysWhatsNextWithTenSecondsOfRestLeft() = runTest {
+        startCuer()
+        live.publish(owner, session.copy(restEndsAtElapsedMillis = START + 60_000, voice = true))
+        advanceTimeBy(60_001)
+        assertEquals(listOf(50_000L to Spoken.NextUp("Pull-up", set = 2, sets = 3)), said)
+        // The beeps are unchanged.
+        assertEquals(listOf(57_000L, 58_000L, 59_000L, 60_000L), played.map { it.first })
+        assertFalse(awake)
+    }
+
+    @Test
+    fun aRestShorterThanTenSecondsSaysNothing() = runTest {
+        startCuer()
+        live.publish(owner, session.copy(restEndsAtElapsedMillis = START + 8_000, voice = true))
+        advanceTimeBy(8_001)
+        assertEquals(emptyList<Pair<Long, Spoken>>(), said)
+    }
+
+    @Test
+    fun theVoiceIsQuietWhenOff() = runTest {
+        startCuer()
+        live.publish(owner, session.copy(restEndsAtElapsedMillis = START + 30_000, passedGate = "gate"))
+        advanceTimeBy(30_001)
+        assertEquals(emptyList<Pair<Long, Spoken>>(), said)
+        assertEquals(5, played.size)
+    }
+
+    @Test
+    fun aLongHoldSaysHalfwayAndTheTarget() = runTest {
+        startCuer()
+        val hold = SetTimer(TimerKind.HOLD, startsAtElapsedMillis = START)
+        live.publish(owner, session.copy(timer = hold, target = 30, voice = true))
+        advanceTimeBy(40_001)
+        assertEquals(listOf(15_000L to Spoken.Halfway, 30_000L to Spoken.Target), said)
+    }
+
+    @Test
+    fun aShortHoldSaysOnlyTheTarget() = runTest {
+        startCuer()
+        val hold = SetTimer(TimerKind.HOLD, startsAtElapsedMillis = START)
+        live.publish(owner, session.copy(timer = hold, target = 10, voice = true))
+        advanceTimeBy(12_001)
+        assertEquals(listOf(10_000L to Spoken.Target), said)
+    }
+
+    @Test
+    fun aGatePassIsSaidOnce() = runTest {
+        startCuer()
+        val passed = session.copy(passedGate = "first_pull_up.scapular_pulls", voice = true)
+        live.publish(owner, passed)
+        runCurrent()
+        live.publish(owner, passed.copy(buzzes = false))
+        runCurrent()
+        assertEquals(listOf(0L to Spoken.GatePassed), said)
+    }
+
+    @Test
+    fun theVoiceIsLetGoWhenTheWorkoutEnds() = runTest {
+        startCuer()
+        live.publish(owner, session.copy(voice = true))
+        runCurrent()
+        live.clear(owner)
+        runCurrent()
+        assertEquals(1, voiceReleased)
     }
 
     private companion object {

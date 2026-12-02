@@ -25,5 +25,7 @@ internal fun WorkoutUiState.Active.toLiveSession(): LiveSession {
         passedGate = passed?.gate?.id,
         sounds = soundsOn,
         buzzes = buzzesOn,
+        // Muting the workout silences the voice too: a quiet gym is quiet.
+        voice = soundsOn && voiceOn,
     )
 }

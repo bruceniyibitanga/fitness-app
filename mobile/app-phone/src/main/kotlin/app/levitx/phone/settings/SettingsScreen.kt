@@ -69,6 +69,7 @@ private const val EXPORT_FILE_NAME = "levitx-export.zip"
  * @property onSendFeedback Opens an email draft to support. False when the phone has no email app.
  * @property onOpenBackup Opens the backup screen.
  * @property onOpenRestore Opens the restore screen.
+ * @property onVoice Turns spoken cues on or off.
  */
 data class SettingsActions(
     val onLeadIn: (Int) -> Unit,
@@ -81,6 +82,7 @@ data class SettingsActions(
     val onSendFeedback: () -> Boolean,
     val onOpenBackup: () -> Unit = {},
     val onOpenRestore: () -> Unit = {},
+    val onVoice: (Boolean) -> Unit = {},
 )
 
 /**
@@ -119,6 +121,7 @@ fun SettingsRoute(
             onSendFeedback = { sendFeedback(context) },
             onOpenBackup = onOpenBackup,
             onOpenRestore = onOpenRestore,
+            onVoice = viewModel::setVoice,
         ),
         onBack = onBack,
         onOpenCredits = onOpenCredits,
@@ -209,7 +212,7 @@ private fun Training(state: SettingsUiState, actions: SettingsActions) {
     Rule()
 }
 
-/** Beeps and buzzes for timers and rest, and the workout notification. */
+/** Beeps, buzzes and spoken cues for timers and rest, and the workout notification. */
 @Composable
 private fun Sounds(state: SettingsUiState, notificationsOn: Boolean, actions: SettingsActions) {
     Group(stringResource(R.string.settings_sounds_group))
@@ -224,6 +227,12 @@ private fun Sounds(state: SettingsUiState, notificationsOn: Boolean, actions: Se
         note = stringResource(R.string.settings_buzzes_note),
         checked = state.settings.buzzes,
         onChange = actions.onBuzzes,
+    )
+    SwitchRow(
+        title = stringResource(R.string.settings_voice),
+        note = stringResource(R.string.settings_voice_note),
+        checked = state.settings.voice,
+        onChange = actions.onVoice,
     )
     LinkRow(
         title = stringResource(R.string.settings_notification),

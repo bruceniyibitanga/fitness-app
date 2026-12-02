@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * @property passedGate The gate just passed, so its cue plays once, or null.
  * @property sounds True when cues beep.
  * @property buzzes True when cues buzz.
+ * @property voice True when cues are also spoken.
  */
 data class LiveSession(
     val exerciseName: String,
@@ -42,6 +43,7 @@ data class LiveSession(
     val passedGate: String? = null,
     val sounds: Boolean = true,
     val buzzes: Boolean = true,
+    val voice: Boolean = false,
 )
 
 /**

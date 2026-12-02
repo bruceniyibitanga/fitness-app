@@ -50,6 +50,7 @@ The first workout asks to show notifications. Allow it for these checks, then tr
 - Start a workout, log a set, and lock the phone. Rest should count down on the lock screen and, on Android 16, in the status bar. The three beeps and the long one at the end should come on time.
 - Do the same with the phone in a pocket for a few minutes, and again with a music app in front instead of locking.
 - Start a hold, lock the phone during the count-in, and listen for the go beep and the ones every five seconds.
+- Play music, then rest for a minute with the phone locked. With ten seconds left a voice should say what's next while the music dips, then the music should come back up. On a hold of 20 seconds or more it should say "Halfway" and "That's the target". Turn Voice off in Settings and check it's quiet.
 - Swipe the notification away mid-workout. It shouldn't come back until the next workout, and the beeps should carry on.
 - Finish the workout. The notification should go.
 - Note the battery level before and after a full workout.

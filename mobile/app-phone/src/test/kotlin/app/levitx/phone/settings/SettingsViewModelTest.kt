@@ -48,12 +48,14 @@ class SettingsViewModelTest {
         viewModel.setLeadInSeconds(5)
         viewModel.setSounds(false)
         viewModel.setBuzzes(false)
+        viewModel.setVoice(false)
         viewModel.setUnits(WeightUnit.LB)
         val shown = viewModel.uiState.value.settings
         assertEquals(5, shown.leadInSeconds)
         assertEquals(WeightUnit.LB, shown.units)
         assertFalse(shown.sounds)
         assertFalse(shown.buzzes)
+        assertFalse(shown.voice)
     }
 
     @Test

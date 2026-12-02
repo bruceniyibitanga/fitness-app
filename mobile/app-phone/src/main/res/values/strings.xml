@@ -555,6 +555,16 @@
     <string name="settings_sounds_note">Timers and end of rest.</string>
     <string name="settings_buzzes">Buzzes</string>
     <string name="settings_buzzes_note">With each beep.</string>
+    <string name="settings_voice">Voice</string>
+    <string name="settings_voice_note">Says what\'s next before rest ends. Uses your phone\'s offline voice.</string>
+    <!-- Spoken cues. voice_language is the language the phrases below are written in, so the voice picked matches them. Change it with them when translating. -->
+    <string name="voice_language">en</string>
+    <string name="voice_next_up_new">Ten seconds. Next up, %1$s.</string>
+    <string name="voice_next_up_set">Ten seconds. %1$s, set %2$d of %3$d.</string>
+    <string name="voice_next_up_last">Ten seconds. %1$s, last set.</string>
+    <string name="voice_halfway">Halfway.</string>
+    <string name="voice_target">That\'s the target.</string>
+    <string name="voice_gate_passed">Gate passed.</string>
     <string name="settings_notification">Lock screen</string>
     <string name="settings_notification_note">Rest countdown on the lock screen.</string>
     <string name="settings_on">ON</string>

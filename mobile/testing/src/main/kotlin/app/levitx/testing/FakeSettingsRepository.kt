@@ -28,6 +28,10 @@ class FakeSettingsRepository(initial: AppSettings = AppSettings()) : SettingsRep
         settings.update { it.copy(buzzes = on) }
     }
 
+    override suspend fun setVoice(on: Boolean) {
+        settings.update { it.copy(voice = on) }
+    }
+
     override suspend fun setUnits(unit: WeightUnit) {
         settings.update { it.copy(units = unit) }
     }

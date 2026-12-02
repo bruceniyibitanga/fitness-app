@@ -97,6 +97,7 @@ The database key is 256 random bits made on the device the first time the app ru
   - notifications: the "session in progress" notification. Asked for at the same time.
   - foreground service (type `health`), vibrate and wake lock: granted at install. They keep the session going off-screen and give the rest alert ([ADR 0006](adr/0006-watch-workout-service.md)).
 - **The workout notifications are public** (they show on a locked watch or phone). The watch's only ever says "Exercise 1 of 4, set 2 of 3" or "Rest". The phone's adds the exercise name, a progress bar and the rest or hold clock. Neither shows reps, loads, bodyweight or anything else from the log.
+- **Spoken cues** use the phone's text-to-speech engine, declared as a `TTS_SERVICE` query in the manifest (no permission). Only voices that don't need a network connection are picked, so the phrases (exercise name and set number, nothing else) never leave the phone. With no offline voice installed, the app stays on beeps.
 - **CI.** Uses a read-only token and actions pinned to commit SHAs.
 - **Release checklist.** [OWASP MASVS](https://mas.owasp.org/MASVS/), worked through before release: see [MASVS-REVIEW.md](MASVS-REVIEW.md).
 

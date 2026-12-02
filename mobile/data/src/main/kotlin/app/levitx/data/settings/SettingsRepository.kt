@@ -13,6 +13,8 @@ val LEAD_IN_CHOICES: List<Int> = listOf(3, 5, 10)
  * @property leadInSeconds The count-in before a hold or negatives, one of [LEAD_IN_CHOICES].
  * @property sounds True when timers and rest beep.
  * @property buzzes True when timers and rest buzz.
+ * @property voice True when a voice says what's next near the end of rest,
+ *   and marks the halfway point and the target of a long hold. Only heard while [sounds] is on.
  * @property notificationsAsked True once the app has asked to show the workout
  *   notification. It asks once; after that the choice is changed in Android's settings.
  * @property units The unit weights are shown and entered in. Everything is stored in kilograms.
@@ -21,6 +23,7 @@ data class AppSettings(
     val leadInSeconds: Int = LEAD_IN_CHOICES.first(),
     val sounds: Boolean = true,
     val buzzes: Boolean = true,
+    val voice: Boolean = true,
     val notificationsAsked: Boolean = false,
     val units: WeightUnit = WeightUnit.KG,
 )
@@ -38,6 +41,9 @@ interface SettingsRepository {
 
     /** Turns timer and rest buzzes on or off. */
     suspend fun setBuzzes(on: Boolean)
+
+    /** Turns spoken cues on or off. */
+    suspend fun setVoice(on: Boolean)
 
     /** Shows and takes weights in [unit] from now on. */
     suspend fun setUnits(unit: WeightUnit)
