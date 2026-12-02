@@ -63,11 +63,14 @@ fun TodayRoute(
     onOpenWeekReview: () -> Unit,
     onOpenProgress: () -> Unit,
     viewModel: TodayViewModel = hiltViewModel(),
+    weeksViewModel: RecentWeeksViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val weeks by weeksViewModel.weeks.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     TodayScreen(
         uiState = uiState,
+        weeks = weeks,
         actions = TodayActions(
             onStart = { choice -> scope.launch { if (viewModel.start(choice)) onOpenWorkout() } },
             onAnswerWeighIn = { kg, choice ->
@@ -108,10 +111,16 @@ data class TodayActions(
  * a photo of its main movement with its name over it; the coach's reason in
  * a line; the exercises; and Start pinned to the bottom. When the coach
  * noticed something, the choice to ease off comes first. When a weigh-in is
- * due, Start asks for it first.
+ * due, Start asks for it first. [weeks] feeds the progress card at the end,
+ * which only shows once there's a workout.
  */
 @Composable
-fun TodayScreen(uiState: TodayUiState, actions: TodayActions, modifier: Modifier = Modifier) {
+fun TodayScreen(
+    uiState: TodayUiState,
+    actions: TodayActions,
+    modifier: Modifier = Modifier,
+    weeks: List<Int> = emptyList(),
+) {
     // Which start is waiting on the weigh-in. Null choice means a plain start, so it needs its own flag.
     var asking by rememberSaveable { mutableStateOf(false) }
     var pending by rememberSaveable { mutableStateOf<SuggestionChoice?>(null) }
@@ -131,7 +140,7 @@ fun TodayScreen(uiState: TodayUiState, actions: TodayActions, modifier: Modifier
             when (uiState) {
                 TodayUiState.Loading -> Unit
                 TodayUiState.Unavailable -> DataUnavailable()
-                is TodayUiState.Ready -> Ready(uiState, starting)
+                is TodayUiState.Ready -> Ready(uiState, weeks, starting)
             }
         }
         if (asking && weighIn != null) {
@@ -152,7 +161,7 @@ fun TodayScreen(uiState: TodayUiState, actions: TodayActions, modifier: Modifier
 }
 
 @Composable
-private fun ColumnScope.Ready(state: TodayUiState.Ready, actions: TodayActions) {
+private fun ColumnScope.Ready(state: TodayUiState.Ready, weeks: List<Int>, actions: TodayActions) {
     val recommendation = state.recommendation
     val session = recommendation.session
     val suggestion = recommendation.suggestion.takeIf { !state.hasWorkoutInProgress }
@@ -178,7 +187,7 @@ private fun ColumnScope.Ready(state: TodayUiState.Ready, actions: TodayActions) 
             SuggestionCard(suggestion, choice, onChoose = { choice = it }, actions.onStart, actions.onRest)
         }
         if (shown != null) SessionList(shown, onExerciseClick = actions.onOpenExercise)
-        if (state.weeks.isNotEmpty()) ProgressCard(state.weeks, actions.onOpenProgress)
+        if (weeks.isNotEmpty()) ProgressCard(weeks, actions.onOpenProgress)
     }
     if (shown != null && (suggestion == null || comeback != null)) {
         StartBar(shown, resuming = state.hasWorkoutInProgress, comeback = comeback != null, choice, actions.onStart)

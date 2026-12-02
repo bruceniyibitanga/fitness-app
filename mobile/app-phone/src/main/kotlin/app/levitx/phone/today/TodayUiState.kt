@@ -2,9 +2,6 @@ package app.levitx.phone.today
 
 import app.levitx.core.coach.Recommendation
 
-/** Weeks shown on Today's progress card. Progress itself shows twelve. */
-internal const val TODAY_WEEKS = 6
-
 /** What the Today tab shows. */
 sealed interface TodayUiState {
     /** The coach's state hasn't loaded yet. */
@@ -23,8 +20,6 @@ sealed interface TodayUiState {
      * @property sessionsPerWeek Sessions a week the person said they'd train.
      * @property weighIn Set when the quick weigh-in should show before the next start, null otherwise.
      * @property weekReviewDue True when last week's review is ready and hasn't been opened.
-     * @property weeks Workouts finished in each of the last [TODAY_WEEKS] weeks, oldest first,
-     *   for the progress card. Empty until there's a first workout.
      */
     data class Ready(
         val nowEpochMillis: Long,
@@ -34,7 +29,6 @@ sealed interface TodayUiState {
         val sessionsPerWeek: Int = 0,
         val weighIn: WeighInAsk? = null,
         val weekReviewDue: Boolean = false,
-        val weeks: List<Int> = emptyList(),
     ) : TodayUiState
 }
 

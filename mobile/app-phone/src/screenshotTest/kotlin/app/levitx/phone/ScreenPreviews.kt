@@ -245,8 +245,8 @@ fun TodayScreenshot() {
                     hasWorkoutInProgress = false,
                     sessionsLastWeek = 1,
                     sessionsPerWeek = 3,
-                    weeks = listOf(2, 3, 1, 3, 3, 1),
                 ),
+                weeks = listOf(2, 3, 1, 3, 3, 1),
                 actions = noTodayActions,
             )
         }
