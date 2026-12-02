@@ -48,7 +48,9 @@ style:
     # are written that way.
     ignorePropertyDeclaration: true
     # Tests are full of literal expected values; that is the point of them.
-    excludes: ['**/test/**', '**/commonTest/**', '**/androidTest/**', '**/screenshotTest/**']
+    # Exercise demos are pose data: joint angles and distances, read like a
+    # table. Naming each one would add a constant per number and no meaning.
+    excludes: ['**/test/**', '**/commonTest/**', '**/androidTest/**', '**/screenshotTest/**', '**/core/demo/*Demos.kt']
     ignoreAnnotated: ['Preview', 'WearPreviewDevices']
   UnusedPrivateMember:
     # Previews are private and only called by Android Studio.

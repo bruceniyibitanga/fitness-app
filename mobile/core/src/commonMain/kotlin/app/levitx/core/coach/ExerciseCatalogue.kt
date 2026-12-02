@@ -267,7 +267,7 @@ public object ExerciseCatalogue {
 
     /** Every ladder, one per movement pattern. */
     public val ladders: List<Ladder> =
-        listOf(verticalPull, horizontalPull, verticalPush, horizontalPush, squat, hinge, core)
+        listOf(verticalPull, horizontalPull, verticalPush, horizontalPush, squat, hinge, core) + AccessoryLadders.all
 
     private val laddersByPattern: Map<MovementPattern, Ladder> = ladders.associateBy { it.pattern }
 
@@ -296,7 +296,7 @@ public object ExerciseCatalogue {
 /** Every push-up variation is trained in the same rep range, so moving up a rung changes only the load. */
 private val PUSH_UP_RANGE: IntRange = 6..12
 
-private fun reps(
+internal fun reps(
     id: String,
     name: String,
     pattern: MovementPattern,
@@ -304,7 +304,7 @@ private fun reps(
     equipment: Set<Equipment> = emptySet(),
 ): Exercise = Exercise(id, name, pattern, GateMeasure.REPS, range, equipment)
 
-private fun hold(
+internal fun hold(
     id: String,
     name: String,
     pattern: MovementPattern,
@@ -322,13 +322,13 @@ private fun row(id: String, name: String, range: IntRange, kit: Equipment): Exer
 private fun pushUp(id: String, profile: LoadProfile): Exercise =
     reps(id, profile.name, HORIZONTAL_PUSH, PUSH_UP_RANGE).alsoTraining(VERTICAL_PUSH).moving(profile)
 
-private fun Exercise.alsoTraining(pattern: MovementPattern): Exercise = copy(alsoTrains = setOf(pattern))
+internal fun Exercise.alsoTraining(pattern: MovementPattern): Exercise = copy(alsoTrains = setOf(pattern))
 
 private fun Exercise.moving(profile: LoadProfile): Exercise = copy(loadProfile = profile)
 
-private fun Exercise.needing(kit: Equipment): Exercise = copy(equipment = equipment + kit)
+internal fun Exercise.needing(kit: Equipment): Exercise = copy(equipment = equipment + kit)
 
-private fun Exercise.perSide(): Exercise = copy(isPerSide = true)
+internal fun Exercise.perSide(): Exercise = copy(isPerSide = true)
 
 /** A slow negative: each rep is a timed lowering. */
 private fun Exercise.lowering(): Exercise = copy(lowerSeconds = CoachTuning.NEGATIVE_LOWER_SECONDS)

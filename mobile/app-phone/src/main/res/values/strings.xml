@@ -30,6 +30,12 @@
     <string name="pattern_squat">Squats and lunges</string>
     <string name="pattern_hinge">Hips and hamstrings</string>
     <string name="pattern_core">Core</string>
+    <string name="pattern_biceps">Biceps</string>
+    <string name="pattern_triceps">Triceps</string>
+    <string name="pattern_calves">Calves</string>
+    <string name="pattern_side_core">Side core</string>
+    <string name="pattern_lateral_hips">Side-to-side legs</string>
+    <string name="pattern_shoulder_care">Shoulder care</string>
     <string name="pattern_cardio">Cardio</string>
     <string name="pattern_mobility">Mobility</string>
 
@@ -730,6 +736,7 @@
     <string name="focus_push">Push</string>
     <string name="focus_legs">Legs and glutes</string>
     <string name="focus_core">Core</string>
+    <string name="focus_arms">Arms</string>
 
     <!-- A single workout -->
     <string name="focus_workout_note">One-off. Counts toward this week.</string>
@@ -951,4 +958,6 @@
     <string name="restore_issue_workout">FINISH THE WORKOUT IN PROGRESS FIRST</string>
     <string name="restore_issue_read">COULDN\'T READ THE FILE</string>
     <string name="welcome_restore">Restore a backup</string>
+    <!-- Exercise demos. -->
+    <string name="demo_description">A moving figure showing how to do %1$s</string>
 </resources>

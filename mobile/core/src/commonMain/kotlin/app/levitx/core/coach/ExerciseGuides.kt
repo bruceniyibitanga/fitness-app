@@ -423,6 +423,7 @@ public object ExerciseGuides {
     /** The guide for the exercise with [exerciseId], or null when there isn't one. */
     public fun forExercise(exerciseId: String): ExerciseGuide? = byId[exerciseId]
         ?: advancedGuides[exerciseId]
+        ?: accessoryGuides[exerciseId]
         ?: skillGuides[exerciseId]
         ?: gateGuideSources[exerciseId]?.let(::forExercise)
         ?: IntervalCatalogue.guideFor(exerciseId)

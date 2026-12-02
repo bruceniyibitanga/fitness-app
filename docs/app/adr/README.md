@@ -13,5 +13,6 @@ One short file per decision that would be expensive to change later. Each says w
 | [0007](0007-adaptive-coach.md) | An adaptive coach plans every session, with explicit safety rules underneath | Accepted |
 | [0008](0008-phone-workout-off-screen.md) | A phone workout keeps going off screen, in a health foreground service with a Live Update | Accepted |
 | [0009](0009-encrypted-backup-and-restore.md) | A backup file the person encrypts with words only they hold | Accepted |
+| [0010](0010-drawn-exercise-demos.md) | Exercise demos are drawn in the app, and filmed clips can replace them one at a time | Accepted |
 
 To add one, copy an existing file, give it the next number, and keep it under a page. When a decision changes, write a new ADR and mark the old one superseded rather than deleting it.
