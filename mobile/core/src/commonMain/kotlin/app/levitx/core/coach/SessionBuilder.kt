@@ -124,7 +124,6 @@ internal class SessionBuilder(private val templates: List<List<MovementPattern>>
     private fun fitted(wanted: List<ExercisePlan>, context: CoachContext): PlannedSession? =
         fit(wanted, budgetSeconds(context)).takeIf { it.isNotEmpty() }?.let(::PlannedSession)
 
-
     /** The session's skill work: the current gate, planned the way gate sessions always are. */
     private fun skillPlan(context: CoachContext): ExercisePlan? {
         val gate = context.currentGate
@@ -209,25 +208,25 @@ internal class SessionBuilder(private val templates: List<List<MovementPattern>>
             VolumeTargets.roleOf(pattern, profile) == PatternRole.OTHER
         return if (holdSteady) CoachTuning.MIN_SETS_PER_EXERCISE else CoachTuning.SETS_PER_EXERCISE
     }
-
-    /**
-     * Takes exercises from the front of [wanted] until [budgetSeconds] runs out,
-     * cutting one to fewer sets if that makes it fit. A session always gets its
-     * first exercise, even when the person's time is shorter than that.
-     */
-    private fun fit(wanted: List<ExercisePlan>, budgetSeconds: Int): List<ExercisePlan> {
-        val chosen = mutableListOf<ExercisePlan>()
-        var left = budgetSeconds
-        for (plan in wanted) {
-            val short = plan.trimmedTo(CoachTuning.MIN_SETS_PER_EXERCISE)
-            val fitted = listOf(plan, short).firstOrNull { it.estimatedSeconds <= left } ?: break
-            chosen += fitted
-            left -= fitted.estimatedSeconds
-        }
-        return chosen.ifEmpty { wanted.take(1).map { it.trimmedTo(CoachTuning.MIN_SETS_PER_EXERCISE) } }
-    }
 }
 
 /** The seconds of training the person's session length leaves after the warm-up. */
 private fun budgetSeconds(context: CoachContext): Int =
     (context.model.profile.sessionMinutes - CoachTuning.WARM_UP_MINUTES) * SECONDS_PER_MINUTE
+
+/**
+ * Takes exercises from the front of [wanted] until [budgetSeconds] runs out,
+ * cutting one to fewer sets if that makes it fit. A session always gets its
+ * first exercise, even when the person's time is shorter than that.
+ */
+private fun fit(wanted: List<ExercisePlan>, budgetSeconds: Int): List<ExercisePlan> {
+    val chosen = mutableListOf<ExercisePlan>()
+    var left = budgetSeconds
+    for (plan in wanted) {
+        val short = plan.trimmedTo(CoachTuning.MIN_SETS_PER_EXERCISE)
+        val fitted = listOf(plan, short).firstOrNull { it.estimatedSeconds <= left } ?: break
+        chosen += fitted
+        left -= fitted.estimatedSeconds
+    }
+    return chosen.ifEmpty { wanted.take(1).map { it.trimmedTo(CoachTuning.MIN_SETS_PER_EXERCISE) } }
+}
