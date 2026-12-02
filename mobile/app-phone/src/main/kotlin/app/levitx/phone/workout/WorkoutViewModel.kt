@@ -81,6 +81,7 @@ class WorkoutViewModel @Inject constructor(
                         bands = equipmentRepository.observeBands().first(),
                         soundsOn = chosen.sounds,
                         buzzesOn = chosen.buzzes,
+                        voiceOn = chosen.voice,
                         leadInSeconds = chosen.leadInSeconds,
                         gateBests = coach.model.gateBests,
                     )

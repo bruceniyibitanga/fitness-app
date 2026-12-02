@@ -14,6 +14,11 @@ import kotlinx.coroutines.delay
  * the floor or a bench during a set, out of reach and often out of sight, so
  * sound carries the timing and the buzz is a bonus for a phone in a pocket.
  *
+ * A voice adds words only where a beep can't carry the meaning: what's next,
+ * said with time left to get ready, and the halfway point and target of a
+ * long hold, when the person can't look at the screen. Everything else stays
+ * a beep, so the voice never talks over a set.
+ *
  * These are only the rules. WorkoutCuer in the live package plays them, on
  * the device's clock, whether the screen is on or not.
  */
@@ -22,6 +27,12 @@ private const val SECONDS_PER_BEEP = 5
 
 /** Beeps in the last seconds of rest, before the one at zero. */
 internal const val REST_COUNTDOWN_SECONDS = 3
+
+/** Seconds of rest left when the voice says what's next: time to get up and set up, not so early it's forgotten. */
+internal const val REST_ANNOUNCE_SECONDS = 10
+
+/** The shortest hold whose halfway point is said. Shorter holds are over before it would help. */
+internal const val HALFWAY_FROM_SECONDS = 20
 
 /* Tone lengths, in milliseconds: short for counting, long for "go". */
 private const val SHORT_TONE = 120
@@ -64,11 +75,24 @@ internal enum class Cue(val tone: Int, val millis: Int, val buzz: Buzz) {
     DONE(ToneGenerator.TONE_PROP_ACK, DONE_TONE, Buzz.HEAVY),
 }
 
+/** Words a moment can have, when the voice is on. The player fills in names and numbers. */
+internal enum class Say {
+    /** The exercise and set up next, near the end of rest. */
+    NEXT_UP,
+
+    /** Halfway through a long hold. */
+    HALFWAY,
+
+    /** A hold reached its target. */
+    TARGET,
+}
+
 /**
  * One moment worth a cue. A new moment (a different second, rep or phase)
- * plays its [cue] once; the same moment again, on a redraw, doesn't.
+ * plays its [cue], and says its [say] when the voice is on, once; the same
+ * moment again, on a redraw, doesn't.
  */
-internal data class Beat(val phase: String, val rep: Int, val second: Int, val cue: Cue?)
+internal data class Beat(val phase: String, val rep: Int, val second: Int, val cue: Cue?, val say: Say? = null)
 
 /** The beat for a timer at [phase], with [target] seconds to hold. */
 internal fun timerBeat(phase: TimerPhase, target: Int): Beat = when (phase) {
@@ -84,6 +108,7 @@ internal fun timerBeat(phase: TimerPhase, target: Int): Beat = when (phase) {
             phase.seconds % SECONDS_PER_BEEP == 0 -> Cue.TICK
             else -> null
         },
+        holdWords(phase.seconds, target),
     )
 
     // One beep as each rep begins: back to the top.
@@ -97,7 +122,18 @@ internal fun timerBeat(phase: TimerPhase, target: Int): Beat = when (phase) {
     is TimerPhase.Done -> Beat("done", phase.reps, 0, Cue.DONE)
 }
 
-/** The beat for rest with [secondsLeft]: a count in the last three seconds, and go at zero. */
+/** What the voice says [seconds] into a hold of [target] seconds: halfway on a long hold, and the target. */
+private fun holdWords(seconds: Int, target: Int): Say? = when {
+    target <= 0 || seconds == 0 -> null
+    seconds == target -> Say.TARGET
+    target >= HALFWAY_FROM_SECONDS && seconds == target / 2 -> Say.HALFWAY
+    else -> null
+}
+
+/**
+ * The beat for rest with [secondsLeft]: what's next with ten seconds to go,
+ * a count in the last three seconds, and go at zero.
+ */
 internal fun restBeat(secondsLeft: Int): Beat = Beat(
     "rest",
     0,
@@ -107,6 +143,7 @@ internal fun restBeat(secondsLeft: Int): Beat = Beat(
         0 -> Cue.GO
         else -> null
     },
+    Say.NEXT_UP.takeIf { secondsLeft == REST_ANNOUNCE_SECONDS },
 )
 
 /**

@@ -27,6 +27,7 @@ import app.levitx.testing.startedWorkout
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -73,6 +74,28 @@ class WorkoutViewModelTest {
 
         viewModel.finish()
         assertNull(live.session.value)
+    }
+
+    @Test
+    fun mutingTheWorkoutMutesTheVoiceToo() {
+        assertTrue(viewModel.uiState.value is WorkoutUiState.Active)
+        assertTrue(checkNotNull(live.session.value).voice)
+        viewModel.toggleSounds()
+        assertFalse(checkNotNull(live.session.value).voice)
+    }
+
+    @Test
+    fun theVoiceFollowsTheSetting() {
+        val quiet = WorkoutViewModel(
+            coachRepository,
+            drafts,
+            FakeEquipmentRepository(),
+            clock,
+            FakeSettingsRepository(AppSettings(voice = false)),
+            live,
+        )
+        assertTrue(quiet.uiState.value is WorkoutUiState.Active)
+        assertFalse(checkNotNull(live.session.value).voice)
     }
 
     @Test

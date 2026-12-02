@@ -1,6 +1,7 @@
 package app.levitx.phone.live
 
 import app.levitx.phone.workout.Beat
+import app.levitx.phone.workout.REST_ANNOUNCE_SECONDS
 import app.levitx.phone.workout.REST_COUNTDOWN_SECONDS
 import app.levitx.phone.workout.SetTimer
 import app.levitx.phone.workout.TimerPhase
@@ -38,7 +39,7 @@ internal sealed interface CueTrack {
     fun nextChangeAfter(now: Long): Long?
 }
 
-/** Rest that runs out at [endsAt]: a count in the last seconds, then go. */
+/** Rest that runs out at [endsAt]: what's next, a count in the last seconds, then go. */
 internal data class RestTrack(val endsAt: Long) : CueTrack {
     override fun beatAt(now: Long): Beat? {
         val left = endsAt - now
@@ -50,8 +51,11 @@ internal data class RestTrack(val endsAt: Long) : CueTrack {
     }
 
     override fun nextChangeAfter(now: Long): Long? =
-        (REST_COUNTDOWN_SECONDS downTo 0).map { endsAt - it * MILLIS_PER_SECOND }.firstOrNull { it > now }
+        CUED_SECONDS_LEFT.map { endsAt - it * MILLIS_PER_SECOND }.firstOrNull { it > now }
 }
+
+/** The seconds of rest left that have a cue, latest first: what's next, then the count and go. */
+private val CUED_SECONDS_LEFT = listOf(REST_ANNOUNCE_SECONDS) + (REST_COUNTDOWN_SECONDS downTo 0)
 
 /** A running hold or negatives [timer], with [target] seconds or reps. */
 internal data class TimerTrack(val timer: SetTimer, val target: Int) : CueTrack {

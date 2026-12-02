@@ -88,6 +88,11 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { settings.setBuzzes(on) }
     }
 
+    /** Turns spoken cues on or off. */
+    fun setVoice(on: Boolean) {
+        viewModelScope.launch { settings.setVoice(on) }
+    }
+
     /** Writes the export to [uri], the file the person chose. One at a time. */
     fun export(uri: String) {
         if (task.value == DataTask.EXPORTING || task.value == DataTask.DELETING) return

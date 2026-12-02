@@ -34,6 +34,8 @@ sealed interface WorkoutUiState {
      *   figure for logging. The person can correct it first.
      * @property soundsOn True when timers beep. Off for a quiet gym. Starts from the settings.
      * @property buzzesOn True when timers buzz, from the settings.
+     * @property voiceOn True when spoken cues are on in the settings. They're
+     *   only heard while [soundsOn] is too, so muting the workout mutes the voice.
      * @property leadInSeconds The count-in before a hold or negatives, from the settings.
      * @property gateBests The person's best per gate, to tell when a set passes one.
      * @property pending A set that would pass a gate, waiting for the person to
@@ -48,6 +50,7 @@ sealed interface WorkoutUiState {
         val counted: Int? = null,
         val soundsOn: Boolean = true,
         val buzzesOn: Boolean = true,
+        val voiceOn: Boolean = true,
         val leadInSeconds: Int = DEFAULT_LEAD_IN_SECONDS,
         val gateBests: Map<String, Int> = emptyMap(),
         val pending: PendingSet? = null,
