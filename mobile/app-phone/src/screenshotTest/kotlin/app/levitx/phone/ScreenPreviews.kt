@@ -411,7 +411,7 @@ fun PlanScreenshot() {
 }
 
 @PreviewTest
-@Preview(name = "13 Skills", widthDp = 390, heightDp = 844)
+@Preview(name = "13 Skills", widthDp = 390, heightDp = 1500)
 @Composable
 fun SkillsScreenshot() {
     LevitxTheme {

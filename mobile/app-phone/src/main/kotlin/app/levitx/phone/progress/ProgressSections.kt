@@ -121,8 +121,6 @@ internal fun WeeksSection(weeks: List<Int>, onOpenHistory: () -> Unit) {
             color = LevitxColors.TextFaint,
         )
         Spacer(Modifier.weight(1f))
-        Caption(stringResource(R.string.progress_gap), color = LevitxColors.TextFaint)
-        Spacer(Modifier.weight(1f))
         Caption(stringResource(R.string.progress_now), color = LevitxColors.TextFaint)
     }
     Row(

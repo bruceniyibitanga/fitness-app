@@ -454,7 +454,6 @@
         <item quantity="one">%1$d WEEK AGO</item>
         <item quantity="other">%1$d WEEKS AGO</item>
     </plurals>
-    <string name="progress_gap">A GAP IS JUST A GAP</string>
     <string name="progress_now">NOW</string>
     <string name="progress_open_history">See every workout</string>
     <string name="progress_gates">GATES PASSED</string>
@@ -634,6 +633,8 @@
     <string name="skills_gate_label">YOUR GOAL</string>
     <string name="skills_gate_title">Trained through your goal.</string>
     <string name="skills_kit_label">NEEDS KIT</string>
+    <string name="skills_every_exercise">EVERY EXERCISE · EASIEST FIRST</string>
+    <string name="skills_step_number">%1$02d</string>
     <string name="skills_no_kit_title">Add your kit from the Body tab to start.</string>
     <string name="skills_how_to">How to do %1$s</string>
 

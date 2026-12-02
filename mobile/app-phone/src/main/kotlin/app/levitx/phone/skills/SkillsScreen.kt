@@ -74,8 +74,9 @@ fun SkillsRoute(onOpenExercise: (String) -> Unit, viewModel: SkillsViewModel = h
 /**
  * The Skills tab, laid out as the "Skill ladder" artboard: a chip for each
  * movement, then the chosen movement's ladder with the exercise trained now
- * as the title, its rungs as squares on a line, the figures that matter, and
- * what opens next. How to do it is pinned to the bottom.
+ * as the title, its rungs as squares on a line, the figures that matter,
+ * what opens next, then every exercise on the ladder. How to do it is pinned
+ * to the bottom.
  */
 @Composable
 fun SkillsScreen(uiState: SkillsUiState, onOpenExercise: (String) -> Unit, modifier: Modifier = Modifier) {
@@ -108,6 +109,7 @@ private fun ColumnScope.Ladders(ladders: List<LadderStanding>, onOpenExercise: (
         Ladder(standing)
         Figures(standing)
         NextCard(standing)
+        EveryExercise(standing, onOpenExercise)
     }
     val exercise = standing.exercise
     if (exercise != null && !standing.isTrainedByGate) {
