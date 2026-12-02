@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.levitx.core.history.PassedGate
@@ -94,27 +95,7 @@ internal fun WeeksSection(weeks: List<Int>, onOpenHistory: () -> Unit) {
         stringResource(R.string.progress_weeks),
         pluralStringResource(R.plurals.progress_weeks_total, total, total),
     )
-    val description = stringResource(R.string.progress_weeks_description, weeks.joinToString())
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier
-            .padding(horizontal = ScreenPadding)
-            .fillMaxWidth()
-            .clearAndSetSemantics { contentDescription = description },
-    ) {
-        weeks.forEach { count ->
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.weight(1f)) {
-                for (level in WEEK_SQUARES downTo 1) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(10.dp)
-                            .background(if (count >= level) LevitxColors.Text else LevitxColors.Track),
-                    )
-                }
-            }
-        }
-    }
+    WeekSquares(weeks, Modifier.padding(horizontal = ScreenPadding).fillMaxWidth())
     Row(modifier = Modifier.padding(start = ScreenPadding, end = ScreenPadding, top = 8.dp)) {
         Caption(
             pluralStringResource(R.plurals.progress_weeks_ago, weeks.size, weeks.size),
@@ -186,6 +167,33 @@ internal fun GatesSection(gates: List<PassedGate>) {
                 passed.atEpochMillis?.let { Caption(shortDate(it), color = LevitxColors.TextMuted) }
             }
             Rule()
+        }
+    }
+}
+
+/**
+ * Workouts per week as columns of squares, oldest week first: one square per
+ * workout, up to [WEEK_SQUARES]. Shared by Progress and the card on Today,
+ * and read out as the list of counts.
+ */
+@Composable
+internal fun WeekSquares(weeks: List<Int>, modifier: Modifier = Modifier, square: Dp = 10.dp) {
+    val description = stringResource(R.string.progress_weeks_description, weeks.joinToString())
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = modifier.clearAndSetSemantics { contentDescription = description },
+    ) {
+        weeks.forEach { count ->
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.weight(1f)) {
+                for (level in WEEK_SQUARES downTo 1) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(square)
+                            .background(if (count >= level) LevitxColors.Text else LevitxColors.Track),
+                    )
+                }
+            }
         }
     }
 }
