@@ -87,6 +87,13 @@ public object CoachTuning {
     /** Fewest sets an exercise is cut to when time is short. */
     public const val MIN_SETS_PER_EXERCISE: Int = 2
 
+    /**
+     * Sets of each accessory the coach adds to the end of its own sessions.
+     * Two keeps them short enough to fit after the main lifts; one to three
+     * sets per exercise suits people new to training (ACSM 2009). Our choice.
+     */
+    public const val EXTRA_SETS: Int = 2
+
     /** Sets per exercise in a lighter session. */
     public const val LIGHT_SETS_PER_EXERCISE: Int = 2
 

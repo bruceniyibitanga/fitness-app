@@ -32,7 +32,7 @@ Experience level isn't asked. It is measured: the starting check, then every log
 
 The coach keeps a small model of each person, updated after every session. It is plain data (`AthleteModel`), so it can be stored in the encrypted database, inspected and replayed in tests.
 
-- **Where they are on each ladder.** One rung per movement: vertical pull, horizontal pull, vertical push, horizontal push, squat, hinge and core.
+- **Where they are on each ladder.** One rung per movement: vertical pull, horizontal pull, vertical push, horizontal push, squat, hinge and core. The six accessory ladders (biceps, triceps, calves, side core, lateral hips and shoulder care) have a rung each too.
 - **Each exercise they have trained.** The current target, their best set, how many times they've done it (which is how sure the coach is of the target), and the last four results.
 - **Skill progress.** Their best at each gate, using the gates already in `:core`.
 - **Recent sessions,** six weeks of them: hard sets per movement and which exercises. Recovery, the week's volume and the weekly limits are all read from this.
@@ -83,6 +83,16 @@ When the person opens Today, the coach builds the next session in three steps.
 3. **Scoring.** The safe candidates are scored and the best one is the session.
 
 One rule sits above the scoring: when the goal's skill work can be done safely today, the session has it. Candidates without it are only scored when none with it survived step 2. Without this rule a person whose goal was a pull-up could get a session with no pulling in it at all, because a session without the skill work sometimes scored a little higher on balance.
+
+### Accessories
+
+Seven main movements make a balanced plan, but a session built only from them is short: one exercise each, so a pull day was a pull-up, a row and a plank. Six accessory ladders fill that out: biceps, triceps, calves, side core, side-to-side legs (lateral hips) and shoulder care.
+
+- **They progress like any ladder.** Targets, rungs, weight first where the exercise takes it, and the same calibration for a new exercise.
+- **They aren't planned towards.** Weekly targets, scoring, blocks and the week review are worked out over the seven main movements only. Adding six more targets would have the coach chasing calf raises at the expense of pull-ups.
+- **The coach adds them after choosing.** Once the best session is picked, accessories that go with what it trains are added at the end while time is left: arms after pulling or pushing, calves and lateral hips after legs, side core after core, shoulder care after any upper-body work. Two sets each (`EXTRA_SETS`). The order turns by one each session, so when only one fits, a different one leads. An accessory is only added if the session still passes every hard rule with it; one that doesn't is left out, not eased. A session that is all light work gets none. Because they go on after the choice, they can never change which session wins.
+- **Focus workouts list them.** Pull is both pulls, biceps, shoulder care, then core. Push is both pushes, triceps, shoulder care, then core. Legs is squat, hinge, lateral hips, calves, then core. Upper adds biceps, triceps and shoulder care. Core is front and side core. Arms is biceps, triceps and shoulder care. Main lifts always come first, so when time is short the accessories are cut before them.
+- **Every first rung needs no kit**, so accessories never add a kit question at setup.
 
 ### Kit
 
@@ -317,6 +327,12 @@ The datasets were useful for names and kit, and not much else. Their difficulty 
 | Squat | squat to a chair, squat, split squat or reverse lunge, Bulgarian split squat or high step-up, pistol to a chair or beginner shrimp, pistol or intermediate shrimp, shrimp holding the foot | RR squat progression: assisted squat, squat, split squat, Bulgarian split squat, then beginner, intermediate and advanced shrimp squats. Our split squat rung matches it. Pistols sit beside the shrimps at the same level, since they share the top of the BWF chart's squat column. |
 | Hinge | glute bridge, single-leg bridge or hip thrust, single-leg deadlift, sliding leg curl, Nordic curl negative, Nordic curl | RR hinge progression: Romanian deadlift, single-leg deadlift, banded Nordic curl negatives and Nordic curls, with floor slides as its alternative bridge. Bridges are an easier start we added in place of the Romanian deadlift. |
 | Core | plank or dead bug, hollow hold or lying leg raise, hanging knee raise or tuck L-sit, hanging leg raise, toes to bar or L-sit, tuck dragon flag negative, dragon flag negative | RR core work (anti-extension), and free-exercise-db's ranking of lying leg raises below hanging ones. The BWF chart has the L-sit after the tuck L-sit and the tuck dragon flag negative before the full one. |
+| Biceps (accessory) | doorway curl, curl on a low bar or rings standing tall or flexed-arm hang, curl on a low bar or rings, curl nearly level | Common coaching practice. A steeper body is easier, the same principle as the RR row progression, so the curls go from upright to nearly level. The doorway curl is the no-kit start. We found no study ranking these. |
+| Triceps (accessory) | bench dip with knees bent or extension on a counter, bench dip with legs straight or extension on a hip-high bar or rings, diamond push-up or extension on a low bar or rings, diamond push-up with feet raised or ring extension nearly level | Common coaching practice, steep to flat as above. Diamond push-ups sit above floor push-ups because the narrow hands make them harder; raising the feet adds load the way Ebben et al. measured for standard push-ups. |
+| Calves (accessory) | calf raise, calf raise on a step, single-leg calf raise, single-leg calf raise on a step | Two legs to one, and more range from the step. Common coaching practice. |
+| Side core (accessory) | side plank on the knees, side plank, side plank with the top leg raised, Copenhagen plank with the knee on a chair, Copenhagen plank with the foot on a chair | The short-lever to long-lever Copenhagen progression of the Adductor Strengthening Programme, which cut groin problems in football players (Harøy et al. 2019). Side planks before it are common practice. |
+| Lateral hips (accessory) | side-lying leg raise or clamshell, lateral lunge, Cossack squat holding a support, Cossack squat | Hip abduction first, then loading the side-to-side squat with more range each step. Common coaching practice. |
+| Shoulder care (accessory) | wall slide, scapular push-up or band pull-apart, prone Y-T raise or a face pull on rings or a band | Scapular control first, then the upper back under load. Common coaching practice for shoulder health; we found no study ranking these. |
 
 Rungs are only ever added at the top of a ladder or as another option on an existing rung. The coach stores the rung number, so inserting one lower down would quietly move everyone.
 
@@ -436,6 +452,30 @@ A dash means the dataset has no entry for it. Every exercise is in at least one 
 
 wger couldn't be reached from where this check ran, so the new rows say "not checked" for it rather than guessing.
 
+The accessory exercises were checked on 2 December 2026, against both datasets.
+
+| Exercise | free-exercise-db | wger | Note |
+|---|---|---|---|
+| Doorway curl | - | - | No-kit curl. Common home training; in neither dataset. |
+| Low-bar curl, ring curl (three heights) | - | Trx Single Arm Bicep Curl (one-arm version) | Bodyweight curl on a bar or rings |
+| Flexed-arm hang | - | - | Also the "chin-over-bar hold" gate of the first pull-up program |
+| Bench dip, knees bent and legs straight | Bench_Dips | Bench Dips On Floor HD | |
+| Triceps extension on a counter, low bar or rings | Body_Tricep_Press | - | Bodyweight skull crusher |
+| Diamond push-up, and with feet raised | - | Diamond push ups | |
+| Calf raise, and on a step | - | Standing Calf Raises | |
+| Single-leg calf raise, and on a step | - | Calf raises, one legged | |
+| Side plank, on the knees and with the top leg raised | - | Side Plank | |
+| Copenhagen plank, knee and foot on a chair | - | Copenhagen Adduction Exercise | Harøy et al. 2019 |
+| Side-lying leg raise | Side_Leg_Raises | Side Lying Hip Abduction | |
+| Clamshell | - | Clamshell | |
+| Lateral lunge | - | Sliding Lateral Lunge (on a slider) | |
+| Cossack squat, supported and free | - | Cossack squat | |
+| Wall slide | - | Wall Slides | |
+| Scapular push-up | - | - | Push-up position version of the scapular pull-up |
+| Band pull-apart | Band_Pull_Apart | - | |
+| Prone Y-T raise | - | YTWL Exercise | Two of its four letters |
+| Face pull, rings or band | Face_Pull | Face pulls with yellow/green band | free-exercise-db's is on a cable |
+
 ### The numbers
 
 | Rule | Value | Source | Status |
@@ -488,6 +528,7 @@ wger couldn't be reached from where this check ran, so the new rows say "not che
 - Garthe I et al. (2011). Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. Int J Sport Nutr Exerc Metab 21(2):97-104.
 - Android Developers: [Health Connect, read data](https://developer.android.com/health-and-fitness/guides/health-connect/develop/read-data) and [data types and permissions](https://developer.android.com/guide/health-and-fitness/health-connect/plan/data-types).
 - Ebben WP et al. (2011). Kinetic analysis of several variations of push-ups. J Strength Cond Res 25(10):2891-2894.
+- Harøy J et al. (2019). The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med 53(3):150-157.
 - de Leva P (1996). Adjustments to Zatsiorsky-Seluyanov's segment inertia parameters. J Biomech 29(9):1223-1230.
 - Morán-Navarro R et al. (2017). Time course of recovery following resistance training leading or not to failure. Eur J Appl Physiol 117(12):2387-2399.
 - Tabata I et al. (1996). Effects of moderate-intensity endurance and high-intensity intermittent training on anaerobic capacity and VO2max. Med Sci Sports Exerc 28(10):1327-1330.

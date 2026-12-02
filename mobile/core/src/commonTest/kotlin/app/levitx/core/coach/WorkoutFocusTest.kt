@@ -31,10 +31,11 @@ class WorkoutFocusTest {
     }
 
     @Test
-    fun coreOnlyTrainsEveryExerciseOnTheCoreRung() {
+    fun coreOnlyTrainsEveryExerciseOnTheFrontAndSideCoreRungs() {
         val session = assertNotNull(coach.workout(newcomer(), WorkoutFocus.CORE_ONLY, atDay(0)))
-        val rung = ExerciseCatalogue.ladder(MovementPattern.CORE).rungs.first().options
-        assertEquals(rung.map { it.id }, session.plans.map { it.exercise.id })
+        val rungs = listOf(MovementPattern.CORE, MovementPattern.SIDE_CORE)
+            .flatMap { ExerciseCatalogue.ladder(it).rungs.first().options }
+        assertEquals(rungs.map { it.id }, session.plans.map { it.exercise.id })
     }
 
     @Test

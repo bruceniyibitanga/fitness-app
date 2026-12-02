@@ -87,18 +87,8 @@ public object CoachPhrases {
         ReadinessSignal.LighterWeek -> "This is your block's lighter week."
     }
 
-    /** What to call [pattern] mid-sentence. */
-    public fun noun(pattern: MovementPattern): String = when (pattern) {
-        MovementPattern.VERTICAL_PULL -> "pulling"
-        MovementPattern.HORIZONTAL_PULL -> "rowing"
-        MovementPattern.VERTICAL_PUSH -> "overhead pressing"
-        MovementPattern.HORIZONTAL_PUSH -> "push-up work"
-        MovementPattern.SQUAT -> "squatting"
-        MovementPattern.HINGE -> "hip work"
-        MovementPattern.CORE -> "core work"
-        MovementPattern.CARDIO -> "cardio"
-        MovementPattern.MOBILITY -> "mobility work"
-    }
+    /** What to call [pattern] mid-sentence. Every pattern has one; a test checks. */
+    public fun noun(pattern: MovementPattern): String = patternNouns.getValue(pattern)
 
     /** What to call [area] mid-sentence. */
     public fun noun(area: BodyArea): String = when (area) {
@@ -135,3 +125,22 @@ public object CoachPhrases {
 private fun kitList(equipment: Set<Equipment>): String = equipment.sorted().map(CoachPhrases::noun).let { names ->
     if (names.size <= 1) names.joinToString() else names.dropLast(1).joinToString() + " and " + names.last()
 }
+
+/** What [CoachPhrases.noun] calls each pattern. A map, not a `when`: fifteen branches is past detekt's limit. */
+private val patternNouns: Map<MovementPattern, String> = mapOf(
+    MovementPattern.VERTICAL_PULL to "pulling",
+    MovementPattern.HORIZONTAL_PULL to "rowing",
+    MovementPattern.VERTICAL_PUSH to "overhead pressing",
+    MovementPattern.HORIZONTAL_PUSH to "push-up work",
+    MovementPattern.SQUAT to "squatting",
+    MovementPattern.HINGE to "hip work",
+    MovementPattern.CORE to "core work",
+    MovementPattern.BICEPS to "biceps work",
+    MovementPattern.TRICEPS to "triceps work",
+    MovementPattern.CALVES to "calf work",
+    MovementPattern.SIDE_CORE to "side core work",
+    MovementPattern.LATERAL_HIPS to "side-to-side leg work",
+    MovementPattern.SHOULDER_CARE to "shoulder care",
+    MovementPattern.CARDIO to "cardio",
+    MovementPattern.MOBILITY to "mobility work",
+)

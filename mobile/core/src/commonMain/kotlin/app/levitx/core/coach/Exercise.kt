@@ -63,12 +63,8 @@ public data class Exercise(
     val ceiling: Int
         get() = when {
             lowerSeconds != null -> range.last
-
             measure == GateMeasure.HOLD_SECONDS -> maxOf(range.last, CoachTuning.HOLD_CEILING_SECONDS)
-
-            pattern == MovementPattern.SQUAT || pattern == MovementPattern.HINGE ->
-                maxOf(range.last, CoachTuning.LOWER_BODY_REP_CEILING)
-
+            pattern in LOWER_BODY_PATTERNS -> maxOf(range.last, CoachTuning.LOWER_BODY_REP_CEILING)
             else -> maxOf(range.last, CoachTuning.UPPER_BODY_REP_CEILING)
         }
 
@@ -149,3 +145,11 @@ public data class Ladder(val pattern: MovementPattern, val rungs: List<Rung>) {
         it.fits(owned)
     }
 }
+
+/** Patterns whose rep exercises climb to the lower body's higher rep ceiling. */
+private val LOWER_BODY_PATTERNS: Set<MovementPattern> = setOf(
+    MovementPattern.SQUAT,
+    MovementPattern.HINGE,
+    MovementPattern.CALVES,
+    MovementPattern.LATERAL_HIPS,
+)

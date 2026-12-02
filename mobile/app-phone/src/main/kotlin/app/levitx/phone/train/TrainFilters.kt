@@ -37,6 +37,9 @@ enum class TrainChip(val focus: WorkoutFocus? = null, val kind: IntervalKind? = 
     /** Core workouts. */
     CORE(focus = WorkoutFocus.CORE_ONLY),
 
+    /** Arm workouts. */
+    ARMS(focus = WorkoutFocus.ARMS),
+
     /** Cardio workouts only. */
     CARDIO(kind = IntervalKind.CARDIO),
 

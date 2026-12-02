@@ -45,15 +45,26 @@ fun focusPhoto(focus: WorkoutFocus): Int = when (focus) {
     WorkoutFocus.PUSH -> R.drawable.photo_focus_push
     WorkoutFocus.LEGS -> R.drawable.photo_focus_legs
     WorkoutFocus.CORE_ONLY -> R.drawable.photo_focus_core
+    WorkoutFocus.ARMS -> R.drawable.photo_focus_upper
 }
 
 /** The photo for an exercise, by the movement it trains. */
 @DrawableRes
 fun patternPhoto(pattern: MovementPattern): Int = when (pattern) {
-    MovementPattern.VERTICAL_PULL, MovementPattern.HORIZONTAL_PULL -> R.drawable.photo_goal_first_pull_up
-    MovementPattern.HORIZONTAL_PUSH, MovementPattern.VERTICAL_PUSH -> R.drawable.photo_focus_push
-    MovementPattern.SQUAT, MovementPattern.HINGE -> R.drawable.photo_focus_legs
-    MovementPattern.CORE -> R.drawable.photo_focus_core
+    MovementPattern.VERTICAL_PULL, MovementPattern.HORIZONTAL_PULL, MovementPattern.BICEPS ->
+        R.drawable.photo_goal_first_pull_up
+
+    MovementPattern.HORIZONTAL_PUSH, MovementPattern.VERTICAL_PUSH, MovementPattern.TRICEPS ->
+        R.drawable.photo_focus_push
+
+    MovementPattern.SQUAT, MovementPattern.HINGE, MovementPattern.CALVES, MovementPattern.LATERAL_HIPS ->
+        R.drawable.photo_focus_legs
+
+    MovementPattern.CORE, MovementPattern.SIDE_CORE -> R.drawable.photo_focus_core
+
+    MovementPattern.SHOULDER_CARE -> R.drawable.photo_focus_upper
+
     MovementPattern.CARDIO -> R.drawable.photo_focus_cardio
+
     MovementPattern.MOBILITY -> R.drawable.photo_focus_mobility
 }

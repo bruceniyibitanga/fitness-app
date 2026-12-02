@@ -29,7 +29,7 @@ internal object BlockKeeper {
     private fun lighterWeekIsDue(model: AthleteModel, context: CoachContext): Boolean {
         val perWeek = model.profile.sessionsPerWeek
         val done = model.block.sessionsDone + 1
-        val stalled = MovementPattern.strength.count { pattern ->
+        val stalled = MovementPattern.main.count { pattern ->
             context.exerciseFor(pattern)?.let { model.exercises[it.id] }?.let(context.trend::isDropping) == true
         }
         val early = stalled >= CoachTuning.STALLED_PATTERNS_FOR_LIGHTER_WEEK &&

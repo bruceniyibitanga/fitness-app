@@ -15,5 +15,6 @@ fun focusName(focus: WorkoutFocus): String = stringResource(
         WorkoutFocus.PUSH -> R.string.focus_push
         WorkoutFocus.LEGS -> R.string.focus_legs
         WorkoutFocus.CORE_ONLY -> R.string.focus_core
+        WorkoutFocus.ARMS -> R.string.focus_arms
     },
 )
