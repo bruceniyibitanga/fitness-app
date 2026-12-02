@@ -74,21 +74,25 @@ object LevitxType {
         lineHeight = 26.sp,
     )
 
-    /** Small mono caps for section headers and captions, like "WHY THIS SESSION". */
+    /**
+     * Small mono caps for section headers and captions, like "WHY THIS SESSION".
+     * 12 sp with tighter tracking than it started with: at 11 sp and 0.14 em
+     * the caps were hard to read on a phone.
+     */
     val Caption = TextStyle(
+        fontFamily = LevitxFonts.JetBrainsMono,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.1.em,
+    )
+
+    /** The smallest mono caps, under a figure, like "KG PER REP". 11 sp, for the same reason. */
+    val Micro = TextStyle(
         fontFamily = LevitxFonts.JetBrainsMono,
         fontWeight = FontWeight.Normal,
         fontSize = 11.sp,
         lineHeight = 14.sp,
-        letterSpacing = 0.14.em,
-    )
-
-    /** The smallest mono caps, under a figure, like "KG PER REP". */
-    val Micro = TextStyle(
-        fontFamily = LevitxFonts.JetBrainsMono,
-        fontWeight = FontWeight.Normal,
-        fontSize = 10.sp,
-        lineHeight = 12.sp,
-        letterSpacing = 0.14.em,
+        letterSpacing = 0.1.em,
     )
 }

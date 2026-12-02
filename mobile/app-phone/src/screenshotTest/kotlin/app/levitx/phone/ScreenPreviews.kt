@@ -46,6 +46,7 @@ import app.levitx.phone.body.BarLoad
 import app.levitx.phone.body.BodyActions
 import app.levitx.phone.body.BodyScreen
 import app.levitx.phone.body.BodyUiState
+import app.levitx.phone.body.KitScreen
 import app.levitx.phone.exercise.ExerciseScreen
 import app.levitx.phone.exercise.exerciseState
 import app.levitx.phone.main.MainScreen
@@ -343,10 +344,8 @@ fun RestScreenshot() {
     }
 }
 
-@PreviewTest
-@Preview(name = "11 Body", widthDp = 390, heightDp = 2400)
-@Composable
-fun BodyScreenshot() {
+/** Someone with a falling trend, a bar, a band, a vest, a belt and plates, and a sore elbow. */
+private fun bodyPreviewState(): BodyUiState.Ready {
     val day = 24L * 60 * 60 * 1_000
     val now = 40 * day
     val weighIns = listOf(76.4, 76.1, 76.2, 75.8, 75.9, 75.5, 75.6, 75.2, 75.3, 74.9)
@@ -356,27 +355,40 @@ fun BodyScreenshot() {
     val loads = listOf("Strict pull-up" to 0.95, "Push-up" to 0.64).map { (name, share) ->
         BarLoad(name, name, share, measured = share < 0.9, trend.currentKg * share, change * share)
     }
+    return BodyUiState.Ready(
+        nowEpochMillis = now,
+        weighIns = weighIns,
+        trend = trend,
+        onTheBar = loads,
+        equipment = setOf(Equipment.PULL_UP_BAR, Equipment.BAND),
+        bands = listOf(Band("1", "Red", 22.5)),
+        loadKit = LoadKit(
+            vestMaxKg = 20.0,
+            vestStepKg = 1.0,
+            platesKg = listOf(2.5, 2.5, 5.0),
+            hasBelt = true,
+        ),
+        sore = mapOf(BodyArea.ELBOW to PainAdvice.EASE_OFF),
+    )
+}
+
+@PreviewTest
+@Preview(name = "11 Body", widthDp = 390, heightDp = 1300)
+@Composable
+fun BodyScreenshot() {
     LevitxTheme {
         MainScreen(selected = MainTab.BODY, onSelect = {}) {
-            BodyScreen(
-                uiState = BodyUiState.Ready(
-                    nowEpochMillis = now,
-                    weighIns = weighIns,
-                    trend = trend,
-                    onTheBar = loads,
-                    equipment = setOf(Equipment.PULL_UP_BAR, Equipment.BAND),
-                    bands = listOf(Band("1", "Red", 22.5)),
-                    loadKit = LoadKit(
-                        vestMaxKg = 20.0,
-                        vestStepKg = 1.0,
-                        platesKg = listOf(2.5, 2.5, 5.0),
-                        hasBelt = true,
-                    ),
-                    sore = mapOf(BodyArea.ELBOW to PainAdvice.EASE_OFF),
-                ),
-                actions = BodyActions({}, {}, { _, _ -> }, {}, {}),
-            )
+            BodyScreen(uiState = bodyPreviewState(), actions = BodyActions({}, {}, { _, _ -> }, {}, {}))
         }
+    }
+}
+
+@PreviewTest
+@Preview(name = "11b Your kit", widthDp = 390, heightDp = 1500)
+@Composable
+fun KitScreenshot() {
+    LevitxTheme {
+        KitScreen(uiState = bodyPreviewState(), onBack = {}, actions = BodyActions({}, {}, { _, _ -> }, {}, {}))
     }
 }
 
