@@ -44,8 +44,6 @@ import app.levitx.phone.ui.AimChoices
 import app.levitx.phone.ui.Caption
 import app.levitx.phone.ui.DataUnavailable
 import app.levitx.phone.ui.DecimalInput
-import app.levitx.phone.ui.KitPicker
-import app.levitx.phone.ui.LocalWeightUnit
 import app.levitx.phone.ui.QuietBar
 import app.levitx.phone.ui.Rule
 import app.levitx.phone.ui.ScreenPadding
@@ -70,6 +68,7 @@ private const val DEFAULT_BODYWEIGHT_KG = 70.0
  * @property onChooseAim Saves what the ladder work is tuned for.
  * @property onOpenSettings Opens Settings.
  * @property onOpenPainCheck Opens the pain check.
+ * @property onOpenKit Opens the kit screen: kit, weights and bands.
  */
 data class BodyActions(
     val onSaveBodyweight: (Double) -> Unit,
@@ -80,11 +79,17 @@ data class BodyActions(
     val onChangeLoadKit: (LoadKit) -> Unit = {},
     val onChooseAim: (TrainingAim) -> Unit = {},
     val onOpenPainCheck: () -> Unit = {},
+    val onOpenKit: () -> Unit = {},
 )
 
 /** Body tab: connects [BodyViewModel] to [BodyScreen]. */
 @Composable
-fun BodyRoute(onOpenSettings: () -> Unit, onOpenPainCheck: () -> Unit, viewModel: BodyViewModel = hiltViewModel()) {
+fun BodyRoute(
+    onOpenSettings: () -> Unit,
+    onOpenPainCheck: () -> Unit,
+    onOpenKit: () -> Unit,
+    viewModel: BodyViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BodyScreen(
         uiState = uiState,
@@ -97,16 +102,16 @@ fun BodyRoute(onOpenSettings: () -> Unit, onOpenPainCheck: () -> Unit, viewModel
             onChangeLoadKit = viewModel::updateLoadKit,
             onChooseAim = viewModel::updateAim,
             onOpenPainCheck = onOpenPainCheck,
+            onOpenKit = onOpenKit,
         ),
     )
 }
 
 /**
- * The Body tab, laid out as the "Body and load" artboard: bodyweight as one
- * big number with its trend, what that means on the bar for each exercise
- * trained now, then the kit the plan can use, the weights it can add, and
- * the bands. Weigh in is
- * pinned to the bottom.
+ * The Body tab: bodyweight as one big number with its trend, what that means
+ * on the bar for each exercise trained now, what the training is for, the
+ * kit in one line (the kit itself, weights and bands have their own screen),
+ * and aches and pains. Weigh in is pinned to the bottom.
  */
 @Composable
 fun BodyScreen(uiState: BodyUiState, actions: BodyActions, modifier: Modifier = Modifier) {
@@ -136,14 +141,7 @@ fun BodyScreen(uiState: BodyUiState, actions: BodyActions, modifier: Modifier = 
                     BodyweightTrend(uiState)
                     OnTheBar(uiState)
                     Aim(uiState.aim, actions.onChooseAim)
-                    Kit(uiState.equipment, actions.onChooseEquipment)
-                    Weights(uiState.loadKit, LocalWeightUnit.current, actions.onChangeLoadKit)
-                    Bands(
-                        bands = uiState.bands,
-                        bodyweightKg = uiState.trend?.currentKg,
-                        onAddBand = actions.onAddBand,
-                        onDeleteBand = actions.onDeleteBand,
-                    )
+                    KitRow(uiState.equipment, uiState.loadKit, actions.onOpenKit)
                     Pains(uiState.sore, actions.onOpenPainCheck)
                 }
                 if (weighing) {
@@ -164,15 +162,6 @@ fun BodyScreen(uiState: BodyUiState, actions: BodyActions, modifier: Modifier = 
                 }
             }
         }
-    }
-}
-
-/** "YOUR KIT": what the plan may use, edited in place. */
-@Composable
-private fun Kit(equipment: Set<Equipment>, onChoose: (Equipment?) -> Unit) {
-    Column(modifier = Modifier.padding(start = ScreenPadding, end = ScreenPadding, top = 22.dp)) {
-        Caption(stringResource(R.string.body_kit_label), modifier = Modifier.padding(bottom = 12.dp))
-        KitPicker(equipment, onChooseNone = { onChoose(null) }, onToggle = onChoose)
     }
 }
 

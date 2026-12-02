@@ -17,6 +17,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import app.levitx.phone.backup.BackupRoute
 import app.levitx.phone.backup.RestoreRoute
+import app.levitx.phone.body.KitRoute
 import app.levitx.phone.exercise.ExerciseRoute
 import app.levitx.phone.intervals.IntervalDetailNavigation
 import app.levitx.phone.intervals.IntervalDetailRoute
@@ -128,6 +129,7 @@ private fun EntryProviderScope<NavKey>.mainEntries(backStack: MutableList<NavKey
                 onOpenWeekReview = { backStack.add(Destination.WeekReview) },
                 onOpenAllPrograms = { backStack.add(Destination.AllPrograms) },
                 onOpenPainCheck = { backStack.add(Destination.PainCheck) },
+                onOpenKit = { backStack.add(Destination.Kit) },
             ),
         )
     }
@@ -243,6 +245,9 @@ private fun EntryProviderScope<NavKey>.progressEntries(backStack: MutableList<Na
 
 /** Settings and photo credits. Deleting everything starts again from setup. */
 private fun EntryProviderScope<NavKey>.settingsEntries(backStack: MutableList<NavKey>) {
+    entry<Destination.Kit> {
+        KitRoute(onBack = { backStack.removeLastOrNull() })
+    }
     entry<Destination.Settings> {
         SettingsRoute(
             onBack = { backStack.removeLastOrNull() },

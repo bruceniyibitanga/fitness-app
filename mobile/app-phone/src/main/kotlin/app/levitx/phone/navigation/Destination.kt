@@ -117,6 +117,10 @@ sealed interface Destination : NavKey {
     @Serializable
     data object Settings : Destination
 
+    /** The kit the plan may use, the weights it can add and the bands, from the Body tab. */
+    @Serializable
+    data object Kit : Destination
+
     /** Who took the photos in the app. */
     @Serializable
     data object PhotoCredits : Destination
