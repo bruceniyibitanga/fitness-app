@@ -87,7 +87,13 @@ fun GateRow(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
+    // Read out in full; on screen the square already says "passed" and a gate still to come needs no line.
     val statusText = gateStatusText(status, best, gate, isLast)
+    val shownStatus = when {
+        status == GateStatus.PASSED -> stringResource(R.string.gate_best, measureText(gate.measure, best))
+        status == GateStatus.LOCKED && !isLast -> null
+        else -> statusText
+    }
     Row(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -109,11 +115,13 @@ fun GateRow(
             modifier = Modifier.weight(1f).padding(vertical = 10.dp),
         ) {
             Text(gate.title, fontSize = 15.sp, fontWeight = FontWeight.Medium, color = LevitxColors.Text)
-            Text(
-                text = statusText.uppercase(),
-                style = LevitxType.Micro,
-                color = if (status == GateStatus.CURRENT) LevitxColors.Accent else LevitxColors.TextFaint,
-            )
+            if (shownStatus != null) {
+                Text(
+                    text = shownStatus.uppercase(),
+                    style = LevitxType.Micro,
+                    color = if (status == GateStatus.CURRENT) LevitxColors.Accent else LevitxColors.TextFaint,
+                )
+            }
         }
         Text(
             text = gateTarget(gate, best, status),

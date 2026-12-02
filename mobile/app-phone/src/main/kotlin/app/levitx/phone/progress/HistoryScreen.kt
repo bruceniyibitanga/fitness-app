@@ -255,7 +255,7 @@ private fun WorkoutRow(workout: WorkoutRecord, onOpenWorkout: (String) -> Unit) 
                 .weight(1f),
         ) {
             Text(workoutTitle(workout), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = LevitxColors.Text)
-            Caption(workoutMeta(workout), color = LevitxColors.TextFaint)
+            Caption(workoutMeta(workout, withKg = false), color = LevitxColors.TextFaint)
         }
         Icon(painterResource(R.drawable.ic_chevron_forward), contentDescription = null, tint = LevitxColors.TextFaint)
     }

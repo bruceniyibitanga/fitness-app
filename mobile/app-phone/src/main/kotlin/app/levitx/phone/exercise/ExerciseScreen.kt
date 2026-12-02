@@ -259,17 +259,14 @@ private fun Ladder(rungs: List<LadderRung>) {
                 color = if (rung.status == RungStatus.DONE) LevitxColors.TextFaint else LevitxColors.Text,
                 modifier = Modifier.weight(1f),
             )
-            Text(
-                text = stringResource(
-                    when (rung.status) {
-                        RungStatus.DONE -> R.string.exercise_rung_done
-                        RungStatus.CURRENT -> R.string.exercise_rung_current
-                        RungStatus.LATER -> R.string.exercise_rung_later
-                    },
-                ),
-                style = LevitxType.Micro,
-                color = if (current) LevitxColors.Accent else LevitxColors.TextFaint,
-            )
+            // Only the rung being trained gets a word: the squares already say done and still to come.
+            if (current) {
+                Text(
+                    text = stringResource(R.string.exercise_rung_current),
+                    style = LevitxType.Micro,
+                    color = LevitxColors.Accent,
+                )
+            }
         }
         Rule()
     }

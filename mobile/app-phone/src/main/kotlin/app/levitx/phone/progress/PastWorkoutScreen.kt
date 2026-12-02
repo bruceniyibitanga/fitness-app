@@ -190,6 +190,8 @@ private fun ExerciseBlock(record: ExerciseRecord) {
                 color = LevitxColors.Text,
                 modifier = Modifier
                     .weight(1f)
+                    // Room between a long name and the kg figure, which ran into each other.
+                    .padding(end = 12.dp)
                     .semantics { heading() },
             )
             record.topKgPerRep?.let { Caption(stringResource(R.string.past_workout_kg, weightNumber(it), unitCaps())) }
@@ -243,13 +245,17 @@ internal fun workoutTitle(workout: WorkoutRecord): String {
     return names.joinToString(" · ").ifEmpty { stringResource(R.string.past_workout_fallback_title) }
 }
 
-/** "48 MIN · 14 SETS · 8,940 KG MOVED", without kilograms when there is no figure. */
+/**
+ * "48 MIN · 14 SETS · 8,940 KG MOVED", without kilograms when there is no
+ * figure or when [withKg] is false (the History list, where it repeats on
+ * every row and is mostly noise).
+ */
 @Composable
-internal fun workoutMeta(workout: WorkoutRecord): String {
+internal fun workoutMeta(workout: WorkoutRecord, withKg: Boolean = true): String {
     val parts = listOfNotNull(
         duration(workout.minutes),
         pluralStringResource(R.plurals.past_workout_sets, workout.sets, workout.sets),
-        workout.kgMoved?.let {
+        workout.kgMoved?.takeIf { withKg }?.let {
             stringResource(R.string.past_workout_moved, LocalWeightUnit.current.fromKg(it).roundToInt(), unitCaps())
         },
     )

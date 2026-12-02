@@ -454,7 +454,6 @@
         <item quantity="one">%1$d WEEK AGO</item>
         <item quantity="other">%1$d WEEKS AGO</item>
     </plurals>
-    <string name="progress_gap">A GAP IS JUST A GAP</string>
     <string name="progress_now">NOW</string>
     <string name="progress_open_history">See every workout</string>
     <string name="progress_gates">GATES PASSED</string>
@@ -634,7 +633,9 @@
     <string name="skills_gate_label">YOUR GOAL</string>
     <string name="skills_gate_title">Trained through your goal.</string>
     <string name="skills_kit_label">NEEDS KIT</string>
-    <string name="skills_no_kit_title">Add kit on Body to start.</string>
+    <string name="skills_every_exercise">EVERY EXERCISE · EASIEST FIRST</string>
+    <string name="skills_step_number">%1$02d</string>
+    <string name="skills_no_kit_title">Add your kit from the Body tab to start.</string>
     <string name="skills_how_to">How to do %1$s</string>
 
     <!-- Train -->
@@ -747,9 +748,7 @@
     <string name="exercise_best">BEST</string>
     <string name="exercise_cues">CUES</string>
     <string name="exercise_ladder">THE LADDER</string>
-    <string name="exercise_rung_done">DONE</string>
     <string name="exercise_rung_current">TRAINING NOW</string>
-    <string name="exercise_rung_later">LATER</string>
     <string name="exercise_or">%1$s or %2$s</string>
     <string name="exercise_skill">Part of a skill path.</string>
     <string name="exercise_swap_label">SWAP · SAME LEVEL</string>
@@ -796,6 +795,7 @@
     <string name="path_change_goal">Change goal</string>
     <string name="path_pick_goal">Pick a skill</string>
     <string name="gate_passed_best">Passed · best %1$s</string>
+    <string name="gate_best">Best %1$s</string>
     <string name="gate_current_best">Best %1$d · training now</string>
     <string name="gate_current">Training now</string>
     <string name="gate_goal">Your goal</string>
@@ -815,6 +815,9 @@
     <string name="body_share_measured">%1$d%% BW · MEASURED</string>
     <string name="body_share_estimated">%1$d%% BW · EST</string>
     <string name="body_kit_label">YOUR KIT</string>
+    <string name="kit_screen_title">Your kit</string>
+    <string name="kit_summary_none">Nothing yet. The plan uses the floor, a wall and a chair.</string>
+    <string name="kit_summary_plates">Plates</string>
     <string name="body_weigh_in">Weigh in</string>
     <string name="body_weigh_in_label">BODYWEIGHT, %1$s</string>
     <string name="body_weigh_in_save">Save</string>
