@@ -69,8 +69,8 @@ fun KitScreen(uiState: BodyUiState, onBack: () -> Unit, actions: BodyActions, mo
             BodyUiState.Unavailable -> DataUnavailable()
 
             is BodyUiState.Ready -> Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                // No caption over the first section: the header already says "Your kit".
                 Column(modifier = Modifier.padding(start = ScreenPadding, end = ScreenPadding, top = 22.dp)) {
-                    Caption(stringResource(R.string.body_kit_label), modifier = Modifier.padding(bottom = 12.dp))
                     KitPicker(
                         uiState.equipment,
                         onChooseNone = { actions.onChooseEquipment(null) },
