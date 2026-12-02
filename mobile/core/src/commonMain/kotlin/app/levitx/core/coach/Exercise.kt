@@ -63,11 +63,8 @@ public data class Exercise(
     val ceiling: Int
         get() = when {
             lowerSeconds != null -> range.last
-
             measure == GateMeasure.HOLD_SECONDS -> maxOf(range.last, CoachTuning.HOLD_CEILING_SECONDS)
-
             pattern in LOWER_BODY_PATTERNS -> maxOf(range.last, CoachTuning.LOWER_BODY_REP_CEILING)
-
             else -> maxOf(range.last, CoachTuning.UPPER_BODY_REP_CEILING)
         }
 

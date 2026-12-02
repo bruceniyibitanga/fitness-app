@@ -135,24 +135,28 @@ fun ToggleChip(text: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
 
 /** What the apps call a movement pattern. */
 @Composable
-fun patternName(pattern: MovementPattern): String = stringResource(
-    when (pattern) {
-        MovementPattern.VERTICAL_PULL -> R.string.pattern_vertical_pull
-        MovementPattern.HORIZONTAL_PULL -> R.string.pattern_horizontal_pull
-        MovementPattern.VERTICAL_PUSH -> R.string.pattern_vertical_push
-        MovementPattern.HORIZONTAL_PUSH -> R.string.pattern_horizontal_push
-        MovementPattern.SQUAT -> R.string.pattern_squat
-        MovementPattern.HINGE -> R.string.pattern_hinge
-        MovementPattern.CORE -> R.string.pattern_core
-        MovementPattern.BICEPS -> R.string.pattern_biceps
-        MovementPattern.TRICEPS -> R.string.pattern_triceps
-        MovementPattern.CALVES -> R.string.pattern_calves
-        MovementPattern.SIDE_CORE -> R.string.pattern_side_core
-        MovementPattern.LATERAL_HIPS -> R.string.pattern_lateral_hips
-        MovementPattern.SHOULDER_CARE -> R.string.pattern_shoulder_care
-        MovementPattern.CARDIO -> R.string.pattern_cardio
-        MovementPattern.MOBILITY -> R.string.pattern_mobility
-    },
+fun patternName(pattern: MovementPattern): String = stringResource(PatternNames.getValue(pattern))
+
+/**
+ * The name of each pattern. A map rather than a `when`, since fifteen branches
+ * is past detekt's complexity limit; PatternNamesTest checks none is missing.
+ */
+internal val PatternNames: Map<MovementPattern, Int> = mapOf(
+    MovementPattern.VERTICAL_PULL to R.string.pattern_vertical_pull,
+    MovementPattern.HORIZONTAL_PULL to R.string.pattern_horizontal_pull,
+    MovementPattern.VERTICAL_PUSH to R.string.pattern_vertical_push,
+    MovementPattern.HORIZONTAL_PUSH to R.string.pattern_horizontal_push,
+    MovementPattern.SQUAT to R.string.pattern_squat,
+    MovementPattern.HINGE to R.string.pattern_hinge,
+    MovementPattern.CORE to R.string.pattern_core,
+    MovementPattern.BICEPS to R.string.pattern_biceps,
+    MovementPattern.TRICEPS to R.string.pattern_triceps,
+    MovementPattern.CALVES to R.string.pattern_calves,
+    MovementPattern.SIDE_CORE to R.string.pattern_side_core,
+    MovementPattern.LATERAL_HIPS to R.string.pattern_lateral_hips,
+    MovementPattern.SHOULDER_CARE to R.string.pattern_shoulder_care,
+    MovementPattern.CARDIO to R.string.pattern_cardio,
+    MovementPattern.MOBILITY to R.string.pattern_mobility,
 )
 
 /** What the apps call a piece of kit. */

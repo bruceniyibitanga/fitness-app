@@ -124,9 +124,6 @@ internal class SessionBuilder(private val templates: List<List<MovementPattern>>
     private fun fitted(wanted: List<ExercisePlan>, context: CoachContext): PlannedSession? =
         fit(wanted, budgetSeconds(context)).takeIf { it.isNotEmpty() }?.let(::PlannedSession)
 
-    /** The seconds of training the person's session length leaves after the warm-up. */
-    private fun budgetSeconds(context: CoachContext): Int =
-        (context.model.profile.sessionMinutes - CoachTuning.WARM_UP_MINUTES) * SECONDS_PER_MINUTE
 
     /** The session's skill work: the current gate, planned the way gate sessions always are. */
     private fun skillPlan(context: CoachContext): ExercisePlan? {
@@ -230,3 +227,7 @@ internal class SessionBuilder(private val templates: List<List<MovementPattern>>
         return chosen.ifEmpty { wanted.take(1).map { it.trimmedTo(CoachTuning.MIN_SETS_PER_EXERCISE) } }
     }
 }
+
+/** The seconds of training the person's session length leaves after the warm-up. */
+private fun budgetSeconds(context: CoachContext): Int =
+    (context.model.profile.sessionMinutes - CoachTuning.WARM_UP_MINUTES) * SECONDS_PER_MINUTE
