@@ -814,7 +814,7 @@
     <string name="body_share_measured">%1$d%% BW · MEASURED</string>
     <string name="body_share_estimated">%1$d%% BW · EST</string>
     <string name="body_kit_label">YOUR KIT</string>
-    <string name="kit_title">Your kit</string>
+    <string name="kit_screen_title">Your kit</string>
     <string name="kit_summary_none">Nothing yet. The plan uses the floor, a wall and a chair.</string>
     <string name="kit_summary_plates">Plates</string>
     <string name="body_weigh_in">Weigh in</string>

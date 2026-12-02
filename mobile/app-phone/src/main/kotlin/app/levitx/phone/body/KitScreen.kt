@@ -62,7 +62,7 @@ fun KitRoute(onBack: () -> Unit, viewModel: BodyViewModel = hiltViewModel()) {
 @Composable
 fun KitScreen(uiState: BodyUiState, onBack: () -> Unit, actions: BodyActions, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().background(LevitxColors.Background)) {
-        BackHeader(stringResource(R.string.kit_title), onBack)
+        BackHeader(stringResource(R.string.kit_screen_title), onBack)
         when (uiState) {
             BodyUiState.Loading -> Unit
 
