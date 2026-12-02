@@ -127,7 +127,7 @@ public object WeekReviews {
     ): WeekReview {
         val week = strengthWorkouts(workouts).filter { it.finishedAtEpochMillis in fromEpochMillis until toEpochMillis }
         val targets = VolumeTargets.weekly(model.profile)
-        val hardSets = MovementPattern.strength
+        val hardSets = MovementPattern.main
             .map { PatternSets(it, model.hardSets(it, fromEpochMillis, toEpochMillis), targets[it] ?: 0.0) }
             .filter { it.done > 0.0 || it.target > 0.0 }
         return WeekReview(

@@ -66,10 +66,12 @@ public class Coach internal constructor(
             Recommendation(session = null, reason = CoachReason.RestDay)
         } else {
             val relaxed = safe.first { it.session == best.session }.relaxed.firstOrNull()
+            // Accessories go on after the choice, in the time left, so they never change which session wins.
+            val session = builder.withExtras(best.session, context, rules)
             Recommendation(
-                session = best.session,
+                session = session,
                 reason = ReasonPicker.pick(best, ranked.getOrNull(1), relaxed, context),
-                suggestion = ReadinessAssessor.assess(best.session, context),
+                suggestion = ReadinessAssessor.assess(session, context),
                 notices = notices(context),
             )
         }

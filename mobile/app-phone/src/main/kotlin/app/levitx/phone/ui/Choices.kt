@@ -144,6 +144,12 @@ fun patternName(pattern: MovementPattern): String = stringResource(
         MovementPattern.SQUAT -> R.string.pattern_squat
         MovementPattern.HINGE -> R.string.pattern_hinge
         MovementPattern.CORE -> R.string.pattern_core
+        MovementPattern.BICEPS -> R.string.pattern_biceps
+        MovementPattern.TRICEPS -> R.string.pattern_triceps
+        MovementPattern.CALVES -> R.string.pattern_calves
+        MovementPattern.SIDE_CORE -> R.string.pattern_side_core
+        MovementPattern.LATERAL_HIPS -> R.string.pattern_lateral_hips
+        MovementPattern.SHOULDER_CARE -> R.string.pattern_shoulder_care
         MovementPattern.CARDIO -> R.string.pattern_cardio
         MovementPattern.MOBILITY -> R.string.pattern_mobility
     },

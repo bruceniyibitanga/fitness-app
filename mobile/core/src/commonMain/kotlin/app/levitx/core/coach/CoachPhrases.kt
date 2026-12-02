@@ -96,6 +96,12 @@ public object CoachPhrases {
         MovementPattern.SQUAT -> "squatting"
         MovementPattern.HINGE -> "hip work"
         MovementPattern.CORE -> "core work"
+        MovementPattern.BICEPS -> "biceps work"
+        MovementPattern.TRICEPS -> "triceps work"
+        MovementPattern.CALVES -> "calf work"
+        MovementPattern.SIDE_CORE -> "side core work"
+        MovementPattern.LATERAL_HIPS -> "side-to-side leg work"
+        MovementPattern.SHOULDER_CARE -> "shoulder care"
         MovementPattern.CARDIO -> "cardio"
         MovementPattern.MOBILITY -> "mobility work"
     }
