@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.levitx.design.LevitxColors
-import app.levitx.design.LevitxTheme
+import app.levitx.phone.theme.LevitxTheme
 import app.levitx.phone.ui.ExerciseDemo
 import com.android.tools.screenshot.PreviewTest
 
