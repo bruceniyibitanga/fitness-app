@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -32,6 +33,7 @@ import app.levitx.design.LevitxType
 import app.levitx.phone.R
 import app.levitx.phone.ui.AccentBar
 import app.levitx.phone.ui.Caption
+import app.levitx.phone.ui.ExerciseDemo
 import app.levitx.phone.ui.Lede
 import app.levitx.phone.ui.OutlineBar
 import app.levitx.phone.ui.Rule
@@ -56,6 +58,9 @@ internal fun ColumnScope.Message(text: String, onDone: () -> Unit) {
     Lede(text, modifier = Modifier.padding(ScreenPadding).weight(1f))
     AccentBar(text = stringResource(R.string.workout_back), onClick = onDone, height = BottomBarHeight)
 }
+
+/** The most room the next exercise's demo takes during rest. */
+private val RestDemoHeight = 190.dp
 
 /**
  * Rest between sets. It counts down, beeps at zero, and then waits: rest
@@ -85,6 +90,16 @@ internal fun ColumnScope.Rest(state: WorkoutUiState.Active, endsAt: Long, now: (
             }
         }
         RestNext(state)
+        // How the next exercise moves, while there's time to look.
+        ExerciseDemo(
+            exerciseId = state.plan.exercise.id,
+            name = state.plan.exercise.name,
+            modifier = Modifier
+                .padding(top = 16.dp)
+                .fillMaxWidth()
+                .weight(1f, fill = false)
+                .heightIn(max = RestDemoHeight),
+        )
         Spacer(Modifier.weight(1f))
         state.lastSet?.let { LastSetRow(it, state.canUndo, onUndo = { actions.onRest(RestAction.UNDO) }) }
     }

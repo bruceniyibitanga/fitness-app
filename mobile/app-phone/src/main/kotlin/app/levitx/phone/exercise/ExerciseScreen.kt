@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -45,6 +46,7 @@ import app.levitx.phone.theme.LevitxTheme
 import app.levitx.phone.ui.BackButton
 import app.levitx.phone.ui.Caption
 import app.levitx.phone.ui.DataUnavailable
+import app.levitx.phone.ui.ExerciseDemo
 import app.levitx.phone.ui.Help
 import app.levitx.phone.ui.Lede
 import app.levitx.phone.ui.PhotoHeader
@@ -62,6 +64,9 @@ private val NoteMarkSize = 6.dp
 private val RungMarkSize = 12.dp
 private val RungRowHeight = 42.dp
 private val ExercisePhotoHeight = 180.dp
+
+/** Room for the moving demo: enough for a standing figure to read clearly. */
+private val DemoHeight = 210.dp
 private val SelectedEdge = 2.dp
 private const val PERCENT = 100
 
@@ -146,6 +151,16 @@ private fun Exercise(state: ExerciseUiState.Ready, swap: @Composable () -> Unit)
         Caption(patternName(exercise.pattern), modifier = Modifier.padding(top = 8.dp))
     }
     Numbers(state)
+    // How the move looks, drawn, before the words on how to do it.
+    ExerciseDemo(
+        exerciseId = exercise.id,
+        name = exercise.name,
+        modifier = Modifier
+            .padding(horizontal = ScreenPadding, vertical = 6.dp)
+            .fillMaxWidth()
+            .height(DemoHeight)
+            .background(LevitxColors.Surface),
+    )
     state.guide?.let { guide ->
         Column(modifier = Modifier.padding(start = ScreenPadding, end = ScreenPadding, top = 14.dp, bottom = 14.dp)) {
             Caption(stringResource(R.string.exercise_cues), modifier = Modifier.padding(bottom = 8.dp))

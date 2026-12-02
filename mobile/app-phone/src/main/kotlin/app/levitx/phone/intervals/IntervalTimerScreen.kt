@@ -53,6 +53,7 @@ import app.levitx.phone.theme.LevitxTheme
 import app.levitx.phone.ui.BackButton
 import app.levitx.phone.ui.Caption
 import app.levitx.phone.ui.ConfirmSheet
+import app.levitx.phone.ui.ExerciseDemo
 import app.levitx.phone.ui.Lede
 import app.levitx.phone.ui.QuietBarHeight
 import app.levitx.phone.ui.Rule
@@ -148,7 +149,10 @@ fun IntervalTimerScreen(uiState: IntervalTimerUiState, actions: IntervalTimerAct
     }
 }
 
-/** The header, the step under way, what's next, and the controls. */
+/** Room for the move's demo under its name. */
+private val IntervalDemoHeight = 120.dp
+
+/** The header, the step under way, how the move looks, what's next, and the controls. */
 @Composable
 private fun ColumnScope.RunningBody(state: IntervalTimerUiState.Running, actions: IntervalTimerActions) {
     val run = state.run
@@ -168,6 +172,14 @@ private fun ColumnScope.RunningBody(state: IntervalTimerUiState.Running, actions
             modifier = Modifier.padding(top = 12.dp).semantics { heading() },
         )
         Caption(roundText(step), modifier = Modifier.padding(top = 10.dp))
+        ExerciseDemo(
+            exerciseId = step.move.id,
+            name = step.move.name,
+            modifier = Modifier
+                .padding(top = 12.dp)
+                .fillMaxWidth()
+                .height(IntervalDemoHeight),
+        )
         Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f).fillMaxWidth()) {
             Text(
                 text = run.remaining.toString(),

@@ -27,6 +27,7 @@ import app.levitx.design.LevitxColors
 import app.levitx.phone.R
 import app.levitx.phone.ui.AccentBar
 import app.levitx.phone.ui.Caption
+import app.levitx.phone.ui.ExerciseDemo
 import app.levitx.phone.ui.QuietBar
 import app.levitx.phone.ui.Rule
 import app.levitx.phone.ui.ScreenPadding
@@ -41,6 +42,9 @@ import app.levitx.phone.ui.weightText
  * The set up next: the counter, how hard to go, the load, what follows, and
  * the buttons to log it or time it.
  */
+
+/** Room for the demo above the first set of an exercise. */
+private val SetDemoHeight = 150.dp
 
 /**
  * The set to do now. For a hold or slow negatives the main action starts the
@@ -69,6 +73,17 @@ internal fun ColumnScope.NextSet(state: WorkoutUiState.Active, actions: WorkoutA
             .verticalScroll(rememberScrollState()),
     ) {
         SetHeader(state, loadPerRep(state, addedKg, assistanceKg), value, onChange = { value = it })
+        // Before the first set of an exercise, how it moves. Later sets keep the screen to the number.
+        if (run.logged[run.exerciseIndex].isEmpty()) {
+            ExerciseDemo(
+                exerciseId = plan.exercise.id,
+                name = plan.exercise.name,
+                modifier = Modifier
+                    .padding(start = ScreenPadding, end = ScreenPadding, top = 18.dp)
+                    .fillMaxWidth()
+                    .height(SetDemoHeight),
+            )
+        }
         if (isReps) {
             Rule(Modifier.padding(top = 22.dp))
             RepsLeft(selected = repsLeft, onSelect = { repsLeft = it })

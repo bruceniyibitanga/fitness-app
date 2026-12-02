@@ -175,6 +175,10 @@ The main thread only draws. It never waits on I/O or heavy work.
 - **On the phone** the timer lives with its screen (`IntervalTimerViewModel`) and ends when the screen is left, keeping the work done. While it runs it shows itself as in progress (`LiveIntervals`), and the same `LiveWorkoutService` that keeps a strength workout going keeps it going with the phone locked or another app in front.
 - **On the watch** it lives with the app (`IntervalController`), like a strength session, so lowering the wrist or swiping home doesn't stop it. The work done is queued in the encrypted database, sent to the phone's history, and deleted from the watch once the phone confirms it.
 
+## Exercise demos
+
+Every exercise has a moving figure showing how it's done ([ADR 0010](adr/0010-drawn-exercise-demos.md)). The poses and the maths live in `:core` (`app.levitx.core.demo`): `Figure.kt` builds a pose from segment angles and pins it by a joint (a hand on the bar, a foot on the floor), `Tween.kt` works out the frames between poses with every limb its true length, and the `*Demos.kt` files hold the poses, grouped like the ladders. `Demos.forExercise(id)` is the lookup. The phone draws it in `ui/ExerciseDemo.kt`, reading the clock only in the draw phase, and shows the still hardest point when animations are off.
+
 ## The Tile
 
 - **`NextSessionTileService`** shows the next session: the first exercise, how many exercises and roughly how long. It uses the same summary as the home screen, so the two always agree.

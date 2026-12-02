@@ -958,4 +958,6 @@
     <string name="restore_issue_workout">FINISH THE WORKOUT IN PROGRESS FIRST</string>
     <string name="restore_issue_read">COULDN\'T READ THE FILE</string>
     <string name="welcome_restore">Restore a backup</string>
+    <!-- Exercise demos. -->
+    <string name="demo_description">A moving figure showing how to do %1$s</string>
 </resources>
