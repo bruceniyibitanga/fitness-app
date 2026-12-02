@@ -90,17 +90,18 @@ internal fun ColumnScope.Rest(state: WorkoutUiState.Active, endsAt: Long, now: (
             }
         }
         RestNext(state)
-        // How the next exercise moves, while there's time to look.
-        ExerciseDemo(
-            exerciseId = state.plan.exercise.id,
-            name = state.plan.exercise.name,
-            modifier = Modifier
-                .padding(top = 16.dp)
-                .fillMaxWidth()
-                .weight(1f, fill = false)
-                .heightIn(max = RestDemoHeight),
-        )
-        Spacer(Modifier.weight(1f))
+        // How the next exercise moves, while there's time to look, in whatever room is left.
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f).fillMaxWidth()) {
+            ExerciseDemo(
+                exerciseId = state.plan.exercise.id,
+                name = state.plan.exercise.name,
+                modifier = Modifier
+                    .padding(vertical = 12.dp)
+                    .fillMaxWidth()
+                    .heightIn(max = RestDemoHeight),
+                sizeToFigure = true,
+            )
+        }
         state.lastSet?.let { LastSetRow(it, state.canUndo, onUndo = { actions.onRest(RestAction.UNDO) }) }
     }
     AccentBar(

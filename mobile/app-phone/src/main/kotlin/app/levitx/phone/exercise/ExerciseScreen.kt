@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -65,8 +64,6 @@ private val RungMarkSize = 12.dp
 private val RungRowHeight = 42.dp
 private val ExercisePhotoHeight = 180.dp
 
-/** Room for the moving demo: enough for a standing figure to read clearly. */
-private val DemoHeight = 210.dp
 private val SelectedEdge = 2.dp
 private const val PERCENT = 100
 
@@ -158,8 +155,8 @@ private fun Exercise(state: ExerciseUiState.Ready, swap: @Composable () -> Unit)
         modifier = Modifier
             .padding(horizontal = ScreenPadding, vertical = 6.dp)
             .fillMaxWidth()
-            .height(DemoHeight)
             .background(LevitxColors.Surface),
+        sizeToFigure = true,
     )
     state.guide?.let { guide ->
         Column(modifier = Modifier.padding(start = ScreenPadding, end = ScreenPadding, top = 14.dp, bottom = 14.dp)) {

@@ -2,6 +2,7 @@ package app.levitx.phone.ui
 
 import android.animation.ValueAnimator
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableLongStateOf
@@ -60,23 +61,35 @@ private const val KIT_SHARE = 0.35f
 private const val BAR_SIDE = 0.12f
 private const val BAR_FRONT = 0.55f
 
+/** The widest and narrowest a demo sized to its figure gets, as width over height. */
+private const val WIDEST = 3.2f
+private const val NARROWEST = 1.6f
+
 /**
  * The demo for the exercise with [exerciseId], moving on a loop, or nothing
  * if there's no demo. When the phone's animations are off, it shows the
  * hardest point of the move, still.
  *
  * @param name The exercise's name, for screen readers.
+ * @param sizeToFigure True to take a height that suits the figure for the
+ *   width it's given: a push-up is wide and low, a pull-up tall. Leave it
+ *   false when [modifier] sets the size.
  */
 @Composable
-fun ExerciseDemo(exerciseId: String, name: String, modifier: Modifier = Modifier) {
+fun ExerciseDemo(exerciseId: String, name: String, modifier: Modifier = Modifier, sizeToFigure: Boolean = false) {
     val demo = remember(exerciseId) { Demos.forExercise(exerciseId) } ?: return
-    DemoFigure(demo, stringResource(R.string.demo_description, name), modifier)
+    val fit = remember(demo) { Fit.of(demo) }
+    val shaped = if (sizeToFigure) {
+        modifier.aspectRatio((fit.width / fit.height).coerceIn(NARROWEST, WIDEST))
+    } else {
+        modifier
+    }
+    DemoFigure(demo, fit, stringResource(R.string.demo_description, name), shaped)
 }
 
-/** Draws [demo], animated unless the phone's animations are off or it's a hold. */
+/** Draws [demo] framed by [fit], animated unless the phone's animations are off or it's a hold. */
 @Composable
-fun DemoFigure(demo: Demo, description: String, modifier: Modifier = Modifier) {
-    val fit = remember(demo) { Fit.of(demo) }
+private fun DemoFigure(demo: Demo, fit: Fit, description: String, modifier: Modifier) {
     // Previews and screenshots show the still pose, so they're the same every time.
     val moving = !demo.isStill && !LocalInspectionMode.current && ValueAnimator.areAnimatorsEnabled()
     val time = remember(demo) { mutableLongStateOf(0L) }
