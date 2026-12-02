@@ -386,7 +386,7 @@ fun BodyScreenshot() {
 @PreviewTest
 @Preview(name = "11b Your kit", widthDp = 390, heightDp = 1500)
 @Composable
-fun KitScreenshot() {
+fun YourKitScreenshot() {
     LevitxTheme {
         KitScreen(uiState = bodyPreviewState(), onBack = {}, actions = BodyActions({}, {}, { _, _ -> }, {}, {}))
     }
