@@ -23,13 +23,13 @@ android-minSdk-wear = "30"
 # modules don't apply the Kotlin Android plugin. Declaring the Kotlin plugins
 # below at a newer version upgrades the compiler AGP uses.
 agp = "9.5.1"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # KSP2 versions are independent of the Kotlin version since KSP 2.3.0.
 ksp = "2.3.13"
 
 # Kotlin libraries
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization = "1.12.0"
+kotlinx-serialization = "1.13.0"
 
 # Google Play services: the Wearable Data Layer, which links the phone and the watch.
 play-services-wearable = "20.0.1"
